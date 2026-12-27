@@ -22,10 +22,10 @@
                             tealHover: '#B5E622',
                             tealLight: '#F2FCE0',
                             dark: '#111111',
-                            gray: '#6E6D67',
-                            bg: '#F7F6F2',
+                            gray: '#666666',
+                            bg: '#FFFFFF',
                             card: '#FFFFFF',
-                            border: '#E5E3DC'
+                            border: '#E5E5E5'
                         }
                     }
                 }
@@ -33,10 +33,40 @@
         }
     </script>
     <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #FFFFFF;
+        }
         body {
-            background-color: #F7F6F2;
+            background-color: #FFFFFF;
             color: #111111;
             -webkit-tap-highlight-color: transparent;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        button, a, select, input, textarea {
+            touch-action: manipulation;
+        }
+        @media (max-width: 639px) {
+            input[type="text"],
+            input[type="email"],
+            input[type="tel"],
+            input[type="password"],
+            input[type="number"],
+            input[type="url"],
+            select,
+            textarea {
+                font-size: 16px !important;
+            }
+        }
+        @media (min-width: 1024px) {
+            .product-card {
+                box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
+            }
+            .product-card:hover {
+                box-shadow: 0 14px 30px -10px rgba(17, 17, 17, 0.14);
+                transform: translateY(-2px);
+            }
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -64,37 +94,37 @@
 
 <!-- ШАПКА САЙТА -->
 <header class="sticky top-0 z-40 bg-poizon-bg/95 backdrop-blur-md border-b border-poizon-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 lg:h-20 py-2 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-4">
         <!-- Логотип -->
         <div class="flex items-center gap-2.5 cursor-pointer flex-shrink-0" onclick="goHome()">
             <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-poizon-dark flex items-center justify-center shadow-sm">
                 <span class="text-poizon-teal font-black text-lg tracking-tighter">X1</span>
             </div>
             <div class="hidden sm:flex flex-col leading-none">
-                    <span class="font-extrabold text-lg sm:text-xl tracking-tight text-poizon-dark">
-                        x1len <span class="bg-poizon-teal text-poizon-dark px-1.5 py-0.5 rounded-md text-xs align-middle ml-0.5">shop</span>
-                    </span>
+                <span class="font-extrabold text-lg sm:text-xl tracking-tight text-poizon-dark">
+                    x1len <span class="bg-poizon-teal text-poizon-dark px-1.5 py-0.5 rounded-md text-xs align-middle ml-0.5">shop</span>
+                </span>
                 <span class="text-[10px] font-semibold text-poizon-gray tracking-widest uppercase mt-0.5">Legit Check Store</span>
             </div>
         </div>
 
         <!-- Поиск с выпадающими категориями (виден в режиме покупателя) -->
-        <div id="searchContainer" class="relative flex-1 max-w-md mx-2">
+        <div id="searchContainer" class="relative order-3 lg:order-2 w-full lg:w-auto lg:flex-1 max-w-full lg:max-w-xl lg:mx-2 mt-1 lg:mt-0">
             <div class="relative flex items-center bg-white border border-poizon-border focus-within:border-poizon-dark rounded-xl transition-all">
-                <i data-lucide="search" class="w-4 h-4 text-poizon-gray ml-3.5 flex-shrink-0"></i>
+                <i data-lucide="search" class="w-4 h-4 text-poizon-gray ml-3 sm:ml-3.5 flex-shrink-0"></i>
                 <span id="activeCategoryBadge" class="hidden items-center gap-1 bg-poizon-dark text-white text-[11px] font-bold px-2 py-0.5 rounded-md ml-2 flex-shrink-0">
-                        <span id="activeCategoryBadgeText"></span>
-                        <button type="button" onclick="event.stopPropagation(); selectCategory('Все')" class="hover:text-poizon-teal" title="Сбросить категорию">
-                            <i data-lucide="x" class="w-3 h-3"></i>
-                        </button>
-                    </span>
+                    <span id="activeCategoryBadgeText"></span>
+                    <button type="button" onclick="event.stopPropagation(); selectCategory('Все')" class="hover:text-poizon-teal p-0.5" title="Сбросить категорию">
+                        <i data-lucide="x" class="w-3 h-3"></i>
+                    </button>
+                </span>
                 <input
                         id="searchInput"
                         type="text"
                         onfocus="openSearchDropdown()"
                         oninput="handleSearch(this.value)"
                         placeholder="Кроссовки, худи, парка..."
-                        class="w-full bg-transparent px-3 py-2 text-sm text-poizon-dark placeholder-poizon-gray/70 focus:outline-none"
+                        class="w-full min-w-0 bg-transparent px-2.5 sm:px-3 py-2 sm:py-2.5 text-sm text-poizon-dark placeholder-poizon-gray/70 focus:outline-none"
                 >
                 <button
                         id="clearSearchBtn"
@@ -108,27 +138,27 @@
             </div>
 
             <!-- Выпадающая панель категорий и подсказок -->
-            <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-2 bg-white border border-poizon-border rounded-2xl shadow-xl p-4 z-50 animate-slide-up">
+            <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-2 bg-white border border-poizon-border rounded-2xl shadow-xl p-3.5 sm:p-4 z-50 animate-slide-up max-h-[65vh] overflow-y-auto">
                 <div class="flex items-center justify-between mb-2.5">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-poizon-gray">Категории каталога</span>
-                    <button type="button" onclick="closeSearchDropdown()" class="text-[11px] font-semibold text-poizon-gray hover:text-poizon-dark">
+                    <button type="button" onclick="closeSearchDropdown()" class="text-xs font-semibold text-poizon-gray hover:text-poizon-dark py-0.5 px-1">
                         Закрыть
                     </button>
                 </div>
                 <div id="categoryChips" class="flex flex-wrap gap-1.5 mb-3.5"></div>
-                <div class="border-t border-poizon-border pt-3 flex items-center justify-between gap-2 text-xs text-poizon-gray">
+                <div class="border-t border-poizon-border pt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-poizon-gray">
                     <span>Быстрый фильтр:</span>
                     <div class="flex items-center gap-1.5 flex-wrap">
-                        <button type="button" onclick="quickSearchTerm('Track')" class="px-2.5 py-1 rounded-lg bg-poizon-bg hover:bg-poizon-teal hover:text-poizon-dark font-semibold text-poizon-dark transition-colors">Track 01</button>
-                        <button type="button" onclick="quickSearchTerm('Heavy')" class="px-2.5 py-1 rounded-lg bg-poizon-bg hover:bg-poizon-teal hover:text-poizon-dark font-semibold text-poizon-dark transition-colors">Heavy 480</button>
-                        <button type="button" onclick="quickSearchTerm('Shell')" class="px-2.5 py-1 rounded-lg bg-poizon-bg hover:bg-poizon-teal hover:text-poizon-dark font-semibold text-poizon-dark transition-colors">Shell</button>
+                        <button type="button" onclick="quickSearchTerm('Track')" class="px-2.5 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-poizon-teal hover:text-poizon-dark font-semibold text-poizon-dark transition-colors">Track 01</button>
+                        <button type="button" onclick="quickSearchTerm('Heavy')" class="px-2.5 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-poizon-teal hover:text-poizon-dark font-semibold text-poizon-dark transition-colors">Heavy 480</button>
+                        <button type="button" onclick="quickSearchTerm('Shell')" class="px-2.5 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-poizon-teal hover:text-poizon-dark font-semibold text-poizon-dark transition-colors">Shell</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Действия в шапке -->
-        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <div class="flex items-center order-2 lg:order-3 gap-1 sm:gap-2 flex-shrink-0">
             <!-- Ссылка на Telegram канал -->
             <a
                     href="https://t.me/x1len_shop"
@@ -147,7 +177,7 @@
                         id="userAuthBtn"
                         type="button"
                         onclick="openUserAuthModal()"
-                        class="flex items-center gap-1.5 bg-white hover:bg-poizon-bg text-poizon-dark border border-poizon-border font-semibold text-xs px-2.5 sm:px-3 py-2 rounded-xl transition-all active:scale-95"
+                        class="flex items-center gap-1.5 bg-white hover:bg-[#F5F5F5] text-poizon-dark border border-poizon-border font-semibold text-xs px-2.5 sm:px-3 py-2 rounded-xl transition-all active:scale-95"
                         title="Аккаунт покупателя: вход или регистрация"
                 >
                     <span id="userStatusDot" class="w-2 h-2 rounded-full bg-gray-300 flex-shrink-0"></span>
@@ -159,7 +189,7 @@
                         id="favNavBtn"
                         type="button"
                         onclick="toggleFavoritesFilter()"
-                        class="relative p-2.5 rounded-xl bg-white hover:bg-poizon-bg border border-poizon-border text-poizon-dark transition-colors"
+                        class="relative p-2.5 rounded-xl bg-white hover:bg-[#F5F5F5] border border-poizon-border text-poizon-dark transition-colors"
                         title="Избранное"
                 >
                     <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
@@ -169,7 +199,7 @@
                 <button
                         type="button"
                         onclick="openOrdersModal()"
-                        class="relative p-2.5 rounded-xl bg-white hover:bg-poizon-bg border border-poizon-border text-poizon-dark transition-colors"
+                        class="relative p-2.5 rounded-xl bg-white hover:bg-[#F5F5F5] border border-poizon-border text-poizon-dark transition-colors"
                         title="Мои заказы"
                 >
                     <i data-lucide="package" class="w-4 h-4 sm:w-5 sm:h-5"></i>
@@ -179,20 +209,20 @@
                 <button
                         type="button"
                         onclick="openCart()"
-                        class="relative flex items-center gap-2 bg-poizon-dark hover:bg-black text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition-all active:scale-95 shadow-sm"
+                        class="relative flex items-center gap-1.5 sm:gap-2 bg-poizon-dark hover:bg-black text-white font-semibold text-xs sm:text-sm px-2.5 sm:px-3.5 lg:px-4 py-2 sm:py-2.5 rounded-xl transition-all active:scale-95 shadow-sm"
                 >
                     <i data-lucide="shopping-bag" class="w-4 h-4 text-poizon-teal"></i>
-                    <span class="hidden md:inline">Корзина</span>
+                    <span class="hidden lg:inline">Корзина</span>
                     <span id="cartBadge" class="bg-poizon-teal text-poizon-dark text-[11px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
                 </button>
             </div>
 
             <!-- Бейдж режима владельца -->
             <div id="adminBannerHeader" class="hidden items-center gap-2">
-                    <span class="hidden sm:inline-flex items-center gap-1.5 bg-poizon-teal text-poizon-dark text-xs font-extrabold px-3 py-1.5 rounded-xl">
-                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                        Режим владельца
-                    </span>
+                <span class="hidden sm:inline-flex items-center gap-1.5 bg-poizon-teal text-poizon-dark text-xs font-extrabold px-3 py-1.5 rounded-xl">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    Режим владельца
+                </span>
             </div>
 
             <!-- Переключатель роли Покупатель / Владелец -->
@@ -200,7 +230,7 @@
                     id="roleSwitchBtn"
                     type="button"
                     onclick="handleRoleButtonClick()"
-                    class="flex items-center gap-1.5 border border-poizon-border bg-white hover:bg-poizon-bg text-poizon-dark font-semibold text-xs px-3 py-2.5 rounded-xl transition-all active:scale-95"
+                    class="flex items-center gap-1.5 border border-poizon-border bg-white hover:bg-[#F5F5F5] text-poizon-dark font-semibold text-xs px-3 py-2.5 rounded-xl transition-all active:scale-95"
                     title="Переключить режим Покупатель / Владелец"
             >
                 <i id="roleSwitchIcon" data-lucide="lock" class="w-3.5 h-3.5"></i>
@@ -212,155 +242,293 @@
 
 <!-- ОСНОВНОЙ КОНТЕНТ: РЕЖИМ ПОКУПАТЕЛЯ -->
 <main id="buyerView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <!-- Заголовок каталога и сортировка -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-poizon-border">
-        <div>
-            <div class="flex items-center gap-2">
-                <h1 id="catalogTitle" class="text-xl sm:text-2xl font-black tracking-tight text-poizon-dark">Поставка / 26</h1>
-                <span class="bg-poizon-teal text-poizon-dark text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md">Оригинал</span>
+    <!-- ГЕРОЙ-БАННЕР И КОЛЛАЖ -->
+    <section id="heroBanner" class="mb-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-poizon-border p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+                <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-poizon-gray mb-3">
+                    <span class="w-2 h-2 rounded-full bg-poizon-teal"></span>
+                    <span>ПОСТАВКА / 26 • X1LEN SHOP</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-tight text-poizon-dark leading-[1.03]">
+                    Стритвир, который уже проверили
+                </h2>
+                <p class="text-xs sm:text-sm text-poizon-gray mt-4 leading-relaxed">
+                    x1len shop — витрина в духе маркетплейса. У каждой вещи фото, цена, размер и проверка Legit Check. Спрашивайте о посадке и наличии напрямую у продавца.
+                </p>
+                <div class="mt-4 inline-flex items-center gap-1.5 bg-poizon-teal text-poizon-dark text-[11px] font-extrabold uppercase tracking-wide px-3 py-1.5 rounded-lg">
+                    <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                    <span>ОРИГИНАЛ НА КАРТОЧКЕ</span>
+                </div>
             </div>
-            <p class="text-xs sm:text-sm text-poizon-gray mt-0.5">
-                x1len shop — витрина проверенного стритвира. Выберите размер и оформите заказ или напишите продавцу.
-            </p>
+
+            <div class="mt-6 pt-4 border-t border-poizon-border/70 flex flex-wrap items-center gap-2.5">
+                <button
+                        type="button"
+                        onclick="scrollToCatalog()"
+                        class="bg-poizon-dark hover:bg-black text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all active:scale-95 flex items-center gap-2"
+                >
+                    <span>К поставке</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 text-poizon-teal"></i>
+                </button>
+                <button
+                        type="button"
+                        onclick="toggleChatWidget(true)"
+                        class="bg-[#F5F5F5] hover:bg-poizon-teal/40 text-poizon-dark border border-poizon-dark font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-all active:scale-95 flex items-center gap-2"
+                >
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Написать продавцу</span>
+                </button>
+            </div>
         </div>
 
+        <!-- Коллаж витрины (3 ключевые позиции) -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4">
+            <div
+                    onclick="openProductModal('p-1')"
+                    class="sm:col-span-7 bg-white rounded-2xl sm:rounded-3xl border-2 border-poizon-dark overflow-hidden relative group cursor-pointer flex flex-col justify-between p-4 sm:p-5 min-h-[220px] sm:min-h-[340px]"
+            >
+                <div class="flex items-center justify-between gap-2 z-10">
+                    <span class="bg-poizon-dark text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-lg">Хит дропа</span>
+                    <span class="bg-poizon-teal text-poizon-dark text-[10px] font-extrabold px-2 py-0.5 rounded-md">ПРОВЕРЕНО</span>
+                </div>
+                <img
+                        src="https://placehold.co/600x600/F2F0EA/111111?text=Track+01"
+                        alt="Кроссовки Track 01"
+                        onerror="handleImgError(this)"
+                        class="w-full h-40 sm:h-56 object-contain my-auto transition-transform duration-300 group-hover:scale-105"
+                >
+                <div class="flex items-end justify-between gap-2 z-10 pt-2">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase text-poizon-gray">КСИЛЕН</div>
+                        <div class="text-sm sm:text-base font-black text-poizon-dark">Кроссовки Track 01</div>
+                    </div>
+                    <div class="text-sm sm:text-base font-black text-poizon-dark bg-[#F5F5F5] px-2.5 py-1 rounded-xl">18 900 ₽</div>
+                </div>
+            </div>
+
+            <div class="sm:col-span-5 grid grid-cols-2 sm:grid-cols-1 gap-3 sm:gap-4">
+                <div
+                        onclick="openProductModal('p-4')"
+                        class="bg-[#F7F7F7] rounded-2xl sm:rounded-3xl border border-poizon-border hover:border-poizon-dark overflow-hidden relative group cursor-pointer flex flex-col justify-between p-3.5 sm:p-4 transition-colors"
+                >
+                    <div class="flex items-center justify-between gap-1 z-10">
+                        <span class="text-[10px] font-extrabold uppercase text-poizon-gray">СЕВЕР</span>
+                        <span class="bg-poizon-teal/80 text-poizon-dark text-[9px] font-extrabold px-1.5 py-0.5 rounded">480 Г/М²</span>
+                    </div>
+                    <img
+                            src="https://placehold.co/400x400/F2F0EA/111111?text=Heavy+480"
+                            alt="Худи Heavy 480"
+                            onerror="handleImgError(this)"
+                            class="w-full h-24 sm:h-28 object-contain my-1 transition-transform duration-300 group-hover:scale-105"
+                    >
+                    <div class="flex items-center justify-between gap-1 z-10">
+                        <span class="text-xs sm:text-sm font-extrabold text-poizon-dark truncate">Худи Heavy 480</span>
+                        <span class="text-xs font-black text-poizon-dark flex-shrink-0">11 900 ₽</span>
+                    </div>
+                </div>
+
+                <div
+                        onclick="openProductModal('p-5')"
+                        class="bg-[#F7F7F7] rounded-2xl sm:rounded-3xl border border-poizon-border hover:border-poizon-dark overflow-hidden relative group cursor-pointer flex flex-col justify-between p-3.5 sm:p-4 transition-colors"
+                >
+                    <div class="flex items-center justify-between gap-1 z-10">
+                        <span class="text-[10px] font-extrabold uppercase text-poizon-gray">СЕВЕР</span>
+                        <span class="bg-poizon-dark text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded">SHELL</span>
+                    </div>
+                    <img
+                            src="https://placehold.co/400x400/F2F0EA/111111?text=Parka+Shell"
+                            alt="Парка Shell"
+                            onerror="handleImgError(this)"
+                            class="w-full h-24 sm:h-28 object-contain my-1 transition-transform duration-300 group-hover:scale-105"
+                    >
+                    <div class="flex items-center justify-between gap-1 z-10">
+                        <span class="text-xs sm:text-sm font-extrabold text-poizon-dark truncate">Парка Shell</span>
+                        <span class="text-xs font-black text-poizon-dark flex-shrink-0">27 400 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПРОМО-БАННЕР ПРЕИМУЩЕСТВ И TELEGRAM -->
+    <section class="mb-6 sm:mb-7 bg-poizon-tealLight border border-poizon-teal rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 flex-1">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-poizon-teal text-poizon-dark flex items-center justify-center flex-shrink-0">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <div class="text-xs font-extrabold text-poizon-dark">Legit Check 100%</div>
+                    <div class="text-[11px] text-poizon-gray">Проверка фурнитуры, швов и бирок</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-white text-poizon-dark flex items-center justify-center flex-shrink-0 border border-poizon-border">
+                    <i data-lucide="ruler" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <div class="text-xs font-extrabold text-poizon-dark">Подбор размера</div>
+                    <div class="text-[11px] text-poizon-gray">Подскажем по росту и посадке в чате</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-white text-poizon-dark flex items-center justify-center flex-shrink-0 border border-poizon-border">
+                    <i data-lucide="truck" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <div class="text-xs font-extrabold text-poizon-dark">Быстрая отправка</div>
+                    <div class="text-[11px] text-poizon-gray">СДЭК и пункты выдачи по всей стране</div>
+                </div>
+            </div>
+        </div>
+        <a
+                href="https://t.me/x1len_shop"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-poizon-dark hover:bg-black text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center justify-center gap-1.5 flex-shrink-0 transition-colors"
+        >
+            <span>Свежие дропы в @x1len_shop</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-poizon-teal"></i>
+        </a>
+    </section>
+
+    <!-- Заголовок каталога и сортировка -->
+    <div id="catalogAnchor" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-poizon-border">
+        <div>
+            <h1 id="catalogTitle" class="text-xl sm:text-2xl font-black tracking-tight text-poizon-dark">Поставка / 26</h1>
+            <p id="catalogSubtitle" class="text-xs text-poizon-gray mt-0.5">Оригинальные вещи с проверкой Legit Check в x1len shop</p>
+        </div>
         <div class="flex items-center justify-between sm:justify-end gap-3">
-            <span id="productsCount" class="text-xs font-semibold text-poizon-gray">0 вещей</span>
+            <span id="productsCount" class="text-xs font-bold text-poizon-gray">10 вещей</span>
             <select
                     id="sortSelect"
                     onchange="handleSort(this.value)"
-                    class="bg-white border border-poizon-border rounded-xl px-3 py-2 text-xs font-semibold text-poizon-dark focus:outline-none focus:border-poizon-dark cursor-pointer"
+                    class="bg-white border border-poizon-border rounded-xl px-3 py-2 text-xs font-bold text-poizon-dark focus:outline-none focus:border-poizon-dark"
             >
                 <option value="default">Сначала новые</option>
+                <option value="popular">Популярные</option>
                 <option value="price-asc">Сначала дешевле</option>
                 <option value="price-desc">Сначала дороже</option>
-                <option value="popular">По популярности</option>
             </select>
         </div>
     </div>
 
     <!-- Сетка товаров -->
-    <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+    <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 lg:gap-6"></div>
 
     <!-- Пустое состояние -->
-    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-poizon-border mt-4">
-        <div class="w-14 h-14 rounded-2xl bg-poizon-bg flex items-center justify-center mx-auto mb-3 text-poizon-gray">
-            <i data-lucide="search-x" class="w-7 h-7"></i>
-        </div>
-        <h3 class="text-base font-bold text-poizon-dark mb-1">Ничего не найдено</h3>
-        <p class="text-sm text-poizon-gray mb-4">Попробуйте изменить запрос или сбросить выбранный фильтр.</p>
-        <button type="button" onclick="resetFilters()" class="bg-poizon-dark text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-black transition-colors">
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-poizon-border mt-4">
+        <i data-lucide="search-x" class="w-10 h-10 mx-auto text-poizon-gray/50 mb-3"></i>
+        <h3 class="text-base font-extrabold text-poizon-dark">Ничего не найдено</h3>
+        <p class="text-xs text-poizon-gray mt-1 mb-4">Попробуйте изменить запрос, категорию или сбросить фильтры.</p>
+        <button type="button" onclick="resetFilters()" class="bg-poizon-dark text-white text-xs font-bold px-4 py-2.5 rounded-xl">
             Сбросить фильтры
         </button>
     </div>
 </main>
 
-<!-- ОСНОВНОЙ КОНТЕНТ: ПАНЕЛЬ ВЛАДЕЛЬЦА -->
-<main id="ownerView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<!-- ПАНЕЛЬ ВЛАДЕЛЬЦА -->
+<section id="ownerView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-poizon-border">
         <div>
-            <h1 class="text-2xl font-black text-poizon-dark tracking-tight">Панель управления владельца</h1>
-            <p class="text-sm text-poizon-gray">Управление каталогом x1len shop, заказами покупателей и чатом поддержки</p>
+            <h1 class="text-xl sm:text-2xl font-black text-poizon-dark">Панель владельца x1len shop</h1>
+            <p class="text-xs text-poizon-gray mt-0.5">Добавление и редактирование карточек товаров, управление заказами, чатами с покупателями и аналитика</p>
         </div>
-        <div class="flex items-center gap-2 flex-wrap">
-            <button type="button" onclick="openProductFormModal()" class="flex items-center gap-1.5 bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+        <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openProductFormModal()" class="bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark font-extrabold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-xs transition-all">
                 <i data-lucide="plus" class="w-4 h-4"></i>
-                Добавить товар
+                <span>Добавить товар</span>
             </button>
-            <button type="button" onclick="resetDemoData()" class="flex items-center gap-1.5 bg-white hover:bg-rose-50 text-poizon-gray hover:text-rose-600 border border-poizon-border font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <button type="button" onclick="resetDemoData()" class="bg-[#F5F5F5] hover:bg-poizon-border/60 text-poizon-gray hover:text-poizon-dark font-bold text-xs px-3.5 py-2.5 rounded-xl transition-colors">
                 Сбросить демо-данные
             </button>
         </div>
     </div>
 
     <!-- Вкладки панели владельца -->
-    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mb-6 pb-1">
-        <button type="button" data-owner-tab="products" onclick="switchOwnerTab('products')" class="owner-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-poizon-dark text-white transition-all whitespace-nowrap">
-            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button type="button" data-owner-tab="products" onclick="switchOwnerTab('products')" class="owner-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-poizon-dark text-white flex items-center gap-2 whitespace-nowrap">
+            <i data-lucide="shirt" class="w-4 h-4"></i>
             <span>Товары</span>
-            <span id="ownerProductsCount" class="bg-poizon-teal text-poizon-dark px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+            <span id="ownerProductsCount" class="bg-white/15 px-1.5 py-0.5 rounded-md text-[10px]">0</span>
         </button>
-        <button type="button" data-owner-tab="orders" onclick="switchOwnerTab('orders')" class="owner-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-poizon-gray border border-poizon-border hover:text-poizon-dark transition-all whitespace-nowrap">
+        <button type="button" data-owner-tab="orders" onclick="switchOwnerTab('orders')" class="owner-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-poizon-gray border border-poizon-border flex items-center gap-2 whitespace-nowrap">
             <i data-lucide="clipboard-list" class="w-4 h-4"></i>
             <span>Заказы</span>
-            <span id="ownerOrdersCount" class="bg-poizon-bg text-poizon-dark px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+            <span id="ownerOrdersCount" class="bg-[#F5F5F5] px-1.5 py-0.5 rounded-md text-[10px]">0</span>
         </button>
-        <button type="button" data-owner-tab="chat" onclick="switchOwnerTab('chat')" class="owner-tab-btn relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-poizon-gray border border-poizon-border hover:text-poizon-dark transition-all whitespace-nowrap">
+        <button type="button" data-owner-tab="chat" onclick="switchOwnerTab('chat')" class="owner-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-poizon-gray border border-poizon-border flex items-center gap-2 whitespace-nowrap">
             <i data-lucide="message-square" class="w-4 h-4"></i>
             <span>Чаты с покупателями</span>
-            <span id="ownerChatUnreadBadge" class="hidden w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span id="ownerChatUnreadBadge" class="hidden w-2 h-2 rounded-full bg-rose-500"></span>
         </button>
-        <button type="button" data-owner-tab="analytics" onclick="switchOwnerTab('analytics')" class="owner-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-poizon-gray border border-poizon-border hover:text-poizon-dark transition-all whitespace-nowrap">
+        <button type="button" data-owner-tab="analytics" onclick="switchOwnerTab('analytics')" class="owner-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-poizon-gray border border-poizon-border flex items-center gap-2 whitespace-nowrap">
             <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
             <span>Аналитика</span>
         </button>
     </div>
 
-    <!-- Вкладка 1: Таблица товаров владельца -->
-    <div id="ownerTab-products" class="owner-tab-panel space-y-4">
-        <div class="bg-white rounded-3xl border border-poizon-border overflow-hidden">
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm">
-                    <thead class="bg-poizon-bg/70 border-b border-poizon-border text-[11px] font-extrabold uppercase tracking-wider text-poizon-gray">
-                    <tr>
-                        <th class="py-3.5 px-4">Товар</th>
-                        <th class="py-3.5 px-4">Категория</th>
-                        <th class="py-3.5 px-4">Цена</th>
-                        <th class="py-3.5 px-4">Размеры</th>
-                        <th class="py-3.5 px-4">Статус</th>
-                        <th class="py-3.5 px-4 text-right">Действия</th>
-                    </tr>
-                    </thead>
-                    <tbody id="ownerProductsTableBody" class="divide-y divide-poizon-border/70"></tbody>
-                </table>
-            </div>
+    <!-- Вкладка 1: Товары -->
+    <div id="ownerTab-products" class="owner-tab-panel bg-white rounded-3xl border border-poizon-border overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                <tr class="border-b border-poizon-border text-[11px] font-extrabold uppercase tracking-wider text-poizon-gray bg-[#F7F7F7]">
+                    <th class="py-3.5 px-4">Товар</th>
+                    <th class="py-3.5 px-4">Категория</th>
+                    <th class="py-3.5 px-4">Цена</th>
+                    <th class="py-3.5 px-4">Размеры</th>
+                    <th class="py-3.5 px-4">Статус</th>
+                    <th class="py-3.5 px-4 text-right">Действия</th>
+                </tr>
+                </thead>
+                <tbody id="ownerProductsTableBody" class="divide-y divide-poizon-border text-sm"></tbody>
+            </table>
         </div>
     </div>
 
     <!-- Вкладка 2: Заказы -->
-    <div id="ownerTab-orders" class="owner-tab-panel hidden space-y-4">
+    <div id="ownerTab-orders" class="owner-tab-panel hidden space-y-3">
         <div id="ownerOrdersList" class="space-y-3"></div>
     </div>
 
-    <!-- Вкладка 3: Чаты продавца с покупателями -->
+    <!-- Вкладка 3: Чаты с покупателями -->
     <div id="ownerTab-chat" class="owner-tab-panel hidden">
         <div class="bg-white rounded-3xl border border-poizon-border overflow-hidden grid grid-cols-1 md:grid-cols-12 h-[540px]">
-            <!-- Список покупателей -->
-            <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-poizon-border bg-poizon-bg/50 flex flex-col max-h-[200px] md:max-h-none">
-                <div class="px-4 py-3.5 border-b border-poizon-border flex items-center justify-between">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-poizon-dark">Покупатели</span>
-                    <span id="ownerThreadsCount" class="text-[11px] font-bold bg-white px-2 py-0.5 rounded-full border border-poizon-border text-poizon-gray">0</span>
+            <!-- Список диалогов с покупателями -->
+            <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-poizon-border bg-[#F7F7F7] flex flex-col max-h-[210px] md:max-h-full">
+                <div class="px-4 py-3.5 border-b border-poizon-border bg-white flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-poizon-dark">Диалоги покупателей</span>
+                    <span id="ownerThreadsCount" class="text-[11px] font-bold bg-[#F5F5F5] text-poizon-gray px-2 py-0.5 rounded-full">0</span>
                 </div>
                 <div id="ownerChatThreadsList" class="flex-1 overflow-y-auto divide-y divide-poizon-border/60"></div>
             </div>
 
-            <!-- Активный диалог с выбранным покупателем -->
+            <!-- Активный чат с выбранным покупателем -->
             <div class="md:col-span-8 flex flex-col min-h-0">
-                <div class="px-5 py-3.5 border-b border-poizon-border flex items-center justify-between bg-poizon-bg/30">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div id="activeThreadAvatar" class="w-9 h-9 rounded-full bg-poizon-dark text-poizon-teal flex items-center justify-center font-black text-xs flex-shrink-0">
-                            П
-                        </div>
+                <div class="px-5 py-3.5 border-b border-poizon-border flex items-center justify-between bg-white">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="activeThreadAvatar" class="w-8 h-8 rounded-full bg-poizon-dark text-poizon-teal flex items-center justify-center font-black text-xs flex-shrink-0">П</div>
                         <div class="min-w-0">
                             <div id="activeThreadTitle" class="font-bold text-sm text-poizon-dark truncate">Выберите покупателя</div>
-                            <div id="activeThreadSubtitle" class="text-[11px] text-poizon-gray truncate">Диалог покупателя и продавца x1len shop</div>
+                            <div id="activeThreadSubtitle" class="text-[11px] text-poizon-gray truncate">Переписка с покупателем</div>
                         </div>
                     </div>
-                    <button type="button" onclick="clearActiveChatThread()" class="text-xs font-semibold text-rose-600 hover:underline flex-shrink-0">
-                        Очистить диалог
+                    <button type="button" onclick="clearActiveChatThread()" class="text-xs font-semibold text-poizon-gray hover:text-rose-600 transition-colors flex-shrink-0">
+                        Очистить чат
                     </button>
                 </div>
-                <div id="ownerChatMessages" class="flex-1 overflow-y-auto p-5 space-y-3 bg-poizon-bg/20"></div>
-                <form onsubmit="sendOwnerMessage(event)" class="p-3.5 border-t border-poizon-border bg-white flex items-center gap-2">
+                <div id="ownerChatMessages" class="flex-1 overflow-y-auto p-5 space-y-3 bg-[#FAFAFA]"></div>
+                <form onsubmit="sendOwnerMessage(event)" class="p-3.5 border-t border-poizon-border bg-white flex items-center gap-2.5">
                     <input
                             id="ownerChatInput"
                             type="text"
-                            placeholder="Напишите ответ выбранному покупателю..."
-                            class="flex-1 bg-poizon-bg border border-poizon-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-poizon-dark"
+                            placeholder="Ответить покупателю от лица x1len shop..."
+                            class="flex-1 bg-[#F5F5F5] border border-poizon-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-poizon-dark"
                             required
                     >
-                    <button type="submit" class="bg-poizon-dark hover:bg-black text-white font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors">
+                    <button type="submit" class="bg-poizon-dark hover:bg-black text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors">
                         <span>Ответить</span>
                         <i data-lucide="send" class="w-4 h-4 text-poizon-teal"></i>
                     </button>
@@ -390,7 +558,7 @@
             </div>
         </div>
     </div>
-</main>
+</section>
 
 <!-- ПОДВАЛ -->
 <footer class="bg-white border-t border-poizon-border mt-auto">
@@ -406,10 +574,10 @@
             <span>Все данные сохраняются локально в браузере</span>
         </div>
         <div class="flex items-center gap-4">
-                <span class="flex items-center gap-1 text-poizon-dark font-semibold">
-                    <span class="w-2 h-2 rounded-full bg-poizon-teal"></span>
-                    Legit Check Verified
-                </span>
+            <span class="flex items-center gap-1 text-poizon-dark font-semibold">
+                <span class="w-2 h-2 rounded-full bg-poizon-teal"></span>
+                Legit Check Verified
+            </span>
         </div>
     </div>
 </footer>
@@ -429,7 +597,7 @@
 </button>
 
 <!-- ВИДЖЕТ ЧАТА ДЛЯ ПОКУПАТЕЛЯ -->
-<div id="chatWidget" class="hidden fixed bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[370px] h-[500px] max-h-[82vh] bg-white rounded-3xl shadow-2xl border border-poizon-border flex flex-col overflow-hidden animate-slide-up">
+<div id="chatWidget" class="hidden fixed bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[370px] h-[500px] max-h-[82dvh] bg-white rounded-3xl shadow-2xl border border-poizon-border flex flex-col overflow-hidden animate-slide-up">
     <div class="px-5 py-4 bg-poizon-dark text-white flex items-center justify-between">
         <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-full bg-poizon-teal flex items-center justify-center font-black text-poizon-dark text-sm">
@@ -447,14 +615,14 @@
         </button>
     </div>
 
-    <div id="buyerChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-poizon-bg/60"></div>
+    <div id="buyerChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#FAFAFA]"></div>
 
     <form onsubmit="sendBuyerMessage(event)" class="p-3 bg-white border-t border-poizon-border flex items-center gap-2">
         <input
                 id="buyerChatInput"
                 type="text"
                 placeholder="Спросить о размере или наличии..."
-                class="flex-1 bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-poizon-dark"
+                class="flex-1 bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-poizon-dark"
                 required
         >
         <button type="submit" class="bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark p-2.5 rounded-xl transition-colors flex-shrink-0" title="Отправить">
@@ -465,21 +633,21 @@
 
 <!-- ВЫДВИЖНАЯ КОРЗИНА -->
 <div id="cartBackdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden transition-opacity"></div>
-<aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+<aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-dvh w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="px-6 py-5 border-b border-poizon-border flex items-center justify-between">
         <div class="flex items-center gap-2.5">
             <i data-lucide="shopping-bag" class="w-5 h-5 text-poizon-dark"></i>
             <h2 class="text-lg font-extrabold text-poizon-dark">Корзина</h2>
-            <span id="cartDrawerCount" class="text-xs font-bold bg-poizon-bg text-poizon-gray px-2 py-0.5 rounded-full">0</span>
+            <span id="cartDrawerCount" class="text-xs font-bold bg-[#F5F5F5] text-poizon-gray px-2 py-0.5 rounded-full">0</span>
         </div>
-        <button type="button" onclick="closeCart()" class="p-2 rounded-xl hover:bg-poizon-bg text-poizon-gray hover:text-poizon-dark transition-colors">
+        <button type="button" onclick="closeCart()" class="p-2 rounded-xl hover:bg-[#F5F5F5] text-poizon-gray hover:text-poizon-dark transition-colors">
             <i data-lucide="x" class="w-5 h-5"></i>
         </button>
     </div>
 
     <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
 
-    <div id="cartFooter" class="p-6 border-t border-poizon-border bg-poizon-bg/50 space-y-4">
+    <div id="cartFooter" class="p-6 border-t border-poizon-border bg-[#FAFAFA] space-y-4">
         <div class="flex items-center justify-between text-sm">
             <span class="text-poizon-gray font-medium">Проверка оригинальности</span>
             <span class="font-bold text-poizon-dark">Бесплатно</span>
@@ -496,12 +664,12 @@
 
 <!-- МОДАЛКА: Карточка товара -->
 <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-slide-up grid grid-cols-1 md:grid-cols-2 relative">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-slide-up grid grid-cols-1 md:grid-cols-2 relative max-h-[90dvh] overflow-y-auto">
         <button type="button" onclick="closeModal('productModal')" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-poizon-dark flex items-center justify-center shadow-sm">
             <i data-lucide="x" class="w-5 h-5"></i>
         </button>
 
-        <div class="bg-poizon-bg flex items-center justify-center p-6 min-h-[260px]">
+        <div class="bg-[#F5F5F5] flex items-center justify-center p-6 min-h-[240px]">
             <img id="modalProductImg" src="" alt="" class="max-h-72 w-full object-contain rounded-2xl" onerror="handleImgError(this)">
         </div>
 
@@ -526,7 +694,7 @@
                     <i data-lucide="shopping-bag" class="w-4 h-4 text-poizon-teal"></i>
                     <span>Добавить в корзину</span>
                 </button>
-                <button type="button" onclick="askSellerAboutCurrentProduct()" class="w-full bg-poizon-bg hover:bg-poizon-border/60 text-poizon-dark font-bold py-2.5 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
+                <button type="button" onclick="askSellerAboutCurrentProduct()" class="w-full bg-[#F5F5F5] hover:bg-poizon-border/60 text-poizon-dark font-bold py-2.5 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
                     <i data-lucide="message-circle" class="w-4 h-4"></i>
                     <span>Задать вопрос продавцу</span>
                 </button>
@@ -537,7 +705,7 @@
 
 <!-- МОДАЛКА: Регистрация и вход покупателя -->
 <div id="userAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-slide-up">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-slide-up max-h-[90dvh] overflow-y-auto">
         <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2.5">
                 <div class="w-10 h-10 rounded-xl bg-poizon-teal text-poizon-dark flex items-center justify-center">
@@ -554,7 +722,7 @@
         </div>
 
         <div id="userProfilePanel" class="hidden space-y-4">
-            <div class="bg-poizon-bg rounded-2xl p-4 space-y-1.5 border border-poizon-border">
+            <div class="bg-[#F7F7F7] rounded-2xl p-4 space-y-1.5 border border-poizon-border">
                 <div class="flex items-center justify-between gap-2">
                     <div class="text-sm font-extrabold text-poizon-dark" id="profileUserName">Имя</div>
                     <span id="profileAuthProvider" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-poizon-teal text-poizon-dark">Email</span>
@@ -568,7 +736,7 @@
         </div>
 
         <div id="userAuthForms">
-            <div class="flex bg-poizon-bg p-1 rounded-xl mb-4 border border-poizon-border">
+            <div class="flex bg-[#F5F5F5] p-1 rounded-xl mb-4 border border-poizon-border">
                 <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white text-poizon-dark shadow-sm transition-all">Вход</button>
                 <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')" class="flex-1 py-2 text-xs font-bold rounded-lg text-poizon-gray transition-all">Регистрация</button>
             </div>
@@ -577,14 +745,14 @@
             <button
                     type="button"
                     onclick="openGoogleAuthPrompt()"
-                    class="w-full mb-3.5 bg-white hover:bg-poizon-bg text-poizon-dark border border-poizon-border font-bold py-2.5 px-3.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-2xs"
+                    class="w-full mb-3.5 bg-white hover:bg-[#F5F5F5] text-poizon-dark border border-poizon-border font-bold py-2.5 px-3.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-2xs"
             >
                 <span class="w-4 h-4 rounded-full bg-poizon-dark text-poizon-teal font-black text-[10px] flex items-center justify-center">G</span>
                 <span>Продолжить через Google</span>
             </button>
 
             <!-- Панель выбора / ввода Google-аккаунта -->
-            <div id="googleQuickPanel" class="hidden mb-3.5 p-3 rounded-2xl bg-poizon-bg border border-poizon-border space-y-2.5">
+            <div id="googleQuickPanel" class="hidden mb-3.5 p-3 rounded-2xl bg-[#F7F7F7] border border-poizon-border space-y-2.5">
                 <div class="text-[11px] font-bold text-poizon-dark">Вход / регистрация через Google аккаунт:</div>
                 <input
                         type="email"
@@ -625,19 +793,19 @@
             <form id="userAuthForm" onsubmit="handleUserAuth(event)" class="space-y-3">
                 <div id="authNameWrap" class="hidden">
                     <label class="block text-xs font-bold text-poizon-dark mb-1">Ваше имя *</label>
-                    <input type="text" id="authName" placeholder="Александр" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                    <input type="text" id="authName" placeholder="Александр" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-poizon-dark mb-1">Реальная почта (Email) *</label>
-                    <input type="email" id="authEmail" required placeholder="you@gmail.com" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                    <input type="email" id="authEmail" required placeholder="you@gmail.com" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
                 </div>
                 <div id="authPhoneWrap" class="hidden">
                     <label class="block text-xs font-bold text-poizon-dark mb-1">Номер телефона *</label>
-                    <input type="tel" id="authPhone" placeholder="+7 999 123-45-67" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                    <input type="tel" id="authPhone" placeholder="+7 999 123-45-67" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-poizon-dark mb-1">Пароль *</label>
-                    <input type="password" id="authPassword" required minlength="6" placeholder="Минимум 6 символов" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                    <input type="password" id="authPassword" required minlength="6" placeholder="Минимум 6 символов" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
                 </div>
                 <p id="userAuthError" class="hidden text-xs text-rose-500 font-medium"></p>
                 <button type="submit" id="userAuthSubmitBtn" class="w-full bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark font-bold py-3 rounded-xl text-sm transition-all shadow-sm">
@@ -673,7 +841,7 @@
                         type="password"
                         required
                         placeholder="Введите пароль (admin)"
-                        class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-poizon-dark"
+                        class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-poizon-dark"
                 >
                 <p id="ownerLoginError" class="hidden text-xs text-rose-500 font-medium mt-1.5">Неверный пароль. Подсказка: admin</p>
             </div>
@@ -686,7 +854,7 @@
 
 <!-- МОДАЛКА: Создание / редактирование товара (только владелец) -->
 <div id="productFormModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-slide-up max-h-[90dvh] overflow-y-auto">
         <div class="flex items-center justify-between mb-5">
             <h2 id="productFormTitle" class="text-lg font-extrabold text-poizon-dark">Новый товар</h2>
             <button type="button" onclick="closeModal('productFormModal')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
@@ -698,11 +866,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                     <label class="block text-xs font-bold text-poizon-dark mb-1">Бренд *</label>
-                    <input type="text" id="prodBrand" required placeholder="КСИЛЕН / СЕВЕР" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                    <input type="text" id="prodBrand" required placeholder="КСИЛЕН / СЕВЕР" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-poizon-dark mb-1">Категория *</label>
-                    <select id="prodCategory" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                    <select id="prodCategory" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
                         <option value="Кроссовки">Кроссовки</option>
                         <option value="Худи">Худи</option>
                         <option value="Куртки">Куртки</option>
@@ -714,32 +882,32 @@
             </div>
             <div>
                 <label class="block text-xs font-bold text-poizon-dark mb-1">Название товара *</label>
-                <input type="text" id="prodTitle" required placeholder="Например: Кроссовки Track 01" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                <input type="text" id="prodTitle" required placeholder="Например: Кроссовки Track 01" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                     <label class="block text-xs font-bold text-poizon-dark mb-1">Цена (₽) *</label>
-                    <input type="number" id="prodPrice" required min="100" step="50" placeholder="14900" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                    <input type="number" id="prodPrice" required min="100" step="50" placeholder="14900" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-poizon-dark mb-1">Размеры (через запятую) *</label>
-                    <input type="text" id="prodSizes" required placeholder="S, M, L, XL или 41, 42, 43, 44" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                    <input type="text" id="prodSizes" required placeholder="S, M, L, XL или 41, 42, 43, 44" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
                 </div>
             </div>
             <div>
                 <label class="block text-xs font-bold text-poizon-dark mb-1">Ссылка на фото (URL)</label>
-                <input type="url" id="prodImage" placeholder="https://..." class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                <input type="url" id="prodImage" placeholder="https://..." class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
             </div>
             <div>
                 <label class="block text-xs font-bold text-poizon-dark mb-1">Описание</label>
-                <textarea id="prodDesc" rows="2" placeholder="Материалы, посадка, детали проверки..." class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm"></textarea>
+                <textarea id="prodDesc" rows="2" placeholder="Материалы, посадка, детали проверки..." class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2 text-sm"></textarea>
             </div>
             <label class="flex items-center gap-2 text-xs font-bold text-poizon-dark cursor-pointer">
                 <input type="checkbox" id="prodVerified" checked class="rounded accent-poizon-dark w-4 h-4">
                 <span>Отметить как «ПРОВЕРЕНО» (Legit Check)</span>
             </label>
             <div class="flex items-center justify-end gap-2 pt-2">
-                <button type="button" onclick="closeModal('productFormModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-poizon-gray hover:bg-poizon-bg">Отмена</button>
+                <button type="button" onclick="closeModal('productFormModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-poizon-gray hover:bg-[#F5F5F5]">Отмена</button>
                 <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark shadow-sm">Сохранить товар</button>
             </div>
         </form>
@@ -748,7 +916,7 @@
 
 <!-- МОДАЛКА: Оформление заказа -->
 <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-slide-up">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-slide-up max-h-[90dvh] overflow-y-auto">
         <div class="flex items-center justify-between mb-4">
             <h2 class="text-lg font-extrabold text-poizon-dark">Оформление заказа</h2>
             <button type="button" onclick="closeModal('checkoutModal')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
@@ -758,17 +926,17 @@
         <form onsubmit="submitOrder(event)" class="space-y-3.5">
             <div>
                 <label class="block text-xs font-bold text-poizon-dark mb-1">Ваше имя *</label>
-                <input type="text" id="orderName" required placeholder="Александр" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                <input type="text" id="orderName" required placeholder="Александр" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
             </div>
             <div>
                 <label class="block text-xs font-bold text-poizon-dark mb-1">Телефон или @username в Telegram *</label>
-                <input type="text" id="orderContact" required placeholder="+7 999 000-00-00 или @username" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                <input type="text" id="orderContact" required placeholder="+7 999 000-00-00 или @username" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
             </div>
             <div>
                 <label class="block text-xs font-bold text-poizon-dark mb-1">Город и пункт выдачи / адрес *</label>
-                <input type="text" id="orderAddress" required placeholder="Москва, СДЭК / адрес" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                <input type="text" id="orderAddress" required placeholder="Москва, СДЭК / адрес" class="w-full bg-[#F5F5F5] border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
             </div>
-            <div class="bg-poizon-bg rounded-2xl p-3.5 flex items-center justify-between text-sm font-extrabold">
+            <div class="bg-[#F7F7F7] rounded-2xl p-3.5 flex items-center justify-between text-sm font-extrabold">
                 <span>К оплате:</span>
                 <span id="checkoutTotal" class="text-base">0 ₽</span>
             </div>
@@ -781,7 +949,7 @@
 
 <!-- МОДАЛКА: Заказы покупателя -->
 <div id="ordersModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-slide-up max-h-[85vh] flex flex-col">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-slide-up max-h-[85dvh] flex flex-col">
         <div class="flex items-center justify-between mb-4">
             <h2 class="text-lg font-extrabold text-poizon-dark">Мои заказы</h2>
             <button type="button" onclick="closeModal('ordersModal')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
@@ -974,9 +1142,14 @@
         return 'fnv1a_' + (h >>> 0).toString(16);
     }
 
+    function getCurrentTime() {
+        return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    }
+
     function getAccountKey() {
         return currentUser && currentUser.email ? `acc:${currentUser.email.toLowerCase()}` : GUEST_THREAD_ID;
     }
+
     function buildWelcomeMessage(label = 'покупатель') {
         return {
             id: Date.now() + Math.floor(Math.random() * 1000),
@@ -1099,7 +1272,13 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- ПОИСК И КАТЕГОРИИ ВНУТРИ ПОИСКА ---
+    function scrollToCatalog() {
+        const anchor = document.getElementById('catalogAnchor');
+        if (anchor) {
+            anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
     function openSearchDropdown() {
         renderCategoryChips();
         document.getElementById('searchDropdown').classList.remove('hidden');
@@ -1114,16 +1293,16 @@
         container.innerHTML = CATEGORIES.map(cat => {
             const active = selectedCategory === cat;
             return `
-                    <button
-                        type="button"
-                        onclick="selectCategory('${cat}')"
-                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                <button
+                    type="button"
+                    onclick="selectCategory('${cat}')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                 active
                     ? 'bg-poizon-dark text-white'
-                    : 'bg-poizon-bg text-poizon-dark hover:bg-poizon-teal/60'
+                    : 'bg-[#F5F5F5] text-poizon-dark hover:bg-poizon-teal/60'
             }"
-                    >${cat}</button>
-                `;
+                >${cat}</button>
+            `;
         }).join('');
     }
 
@@ -1182,6 +1361,7 @@
         const btn = document.getElementById('favNavBtn');
         btn.classList.toggle('bg-poizon-teal', onlyFavorites);
         btn.classList.toggle('bg-white', !onlyFavorites);
+        document.getElementById('heroBanner')?.classList.toggle('hidden', onlyFavorites);
         document.getElementById('catalogTitle').textContent = onlyFavorites ? 'Избранное' : 'Поставка / 26';
         renderProducts();
     }
@@ -1191,6 +1371,7 @@
         searchQuery = '';
         sortBy = 'default';
         onlyFavorites = false;
+        document.getElementById('heroBanner')?.classList.remove('hidden');
         const searchInput = document.getElementById('searchInput');
         if (searchInput) searchInput.value = '';
         document.getElementById('clearSearchBtn').classList.add('hidden');
@@ -1247,33 +1428,33 @@
             const safeBrand = escapeHtml(p.brand);
             const safeImg = escapeHtml(p.image);
             return `
-                    <article onclick="openProductModal('${safeId}')" class="product-card group bg-white rounded-2xl border border-poizon-border overflow-hidden flex flex-col cursor-pointer hover:border-poizon-dark/40 transition-all">
-                        <div class="relative aspect-square bg-[#F2F0EA] overflow-hidden">
-                            <img src="${safeImg}" alt="${safeTitle}" class="product-img w-full h-full object-cover" onerror="handleImgError(this)">
-                            <button
-                                type="button"
-                                onclick="event.stopPropagation(); toggleFavorite('${safeId}')"
-                                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-xs transition-transform active:scale-90"
-                                title="В избранное"
-                            >
-                                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'text-poizon-dark'}"></i>
-                            </button>
-                        </div>
-                        <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-poizon-gray mb-1">
-                                    <span class="truncate">${safeBrand}</span>
-                                    ${p.verified ? '<span class="inline-flex items-center gap-1 text-poizon-dark flex-shrink-0"><span class="w-2 h-2 bg-poizon-teal inline-block"></span>ПРОВЕРЕНО</span>' : ''}
-                                </div>
-                                <h3 class="font-bold text-sm text-poizon-dark line-clamp-1">${safeTitle}</h3>
+                <article onclick="openProductModal('${safeId}')" class="product-card group bg-white rounded-2xl border border-poizon-border overflow-hidden flex flex-col cursor-pointer hover:border-poizon-dark/40 transition-all">
+                    <div class="relative aspect-square bg-[#F2F0EA] overflow-hidden">
+                        <img src="${safeImg}" alt="${safeTitle}" class="product-img w-full h-full object-cover" onerror="handleImgError(this)">
+                        <button
+                            type="button"
+                            onclick="event.stopPropagation(); toggleFavorite('${safeId}')"
+                            class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-xs transition-transform active:scale-90"
+                            title="В избранное"
+                        >
+                            <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'text-poizon-dark'}"></i>
+                        </button>
+                    </div>
+                    <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-poizon-gray mb-1">
+                                <span class="truncate">${safeBrand}</span>
+                                ${p.verified ? '<span class="inline-flex items-center gap-1 text-poizon-dark flex-shrink-0"><span class="w-2 h-2 bg-poizon-teal inline-block"></span>ПРОВЕРЕНО</span>' : ''}
                             </div>
-                            <div class="mt-2.5 flex items-center justify-between">
-                                <span class="text-sm sm:text-base font-black text-poizon-dark">${formatPrice(p.price)}</span>
-                                <span class="text-[11px] text-poizon-gray font-medium">${(p.sizes || []).length} разм.</span>
-                            </div>
+                            <h3 class="font-bold text-sm text-poizon-dark line-clamp-1">${safeTitle}</h3>
                         </div>
-                    </article>
-                `;
+                        <div class="mt-2.5 flex items-center justify-between">
+                            <span class="text-sm sm:text-base font-black text-poizon-dark">${formatPrice(p.price)}</span>
+                            <span class="text-[11px] text-poizon-gray font-medium">${(p.sizes || []).length} разм.</span>
+                        </div>
+                    </div>
+                </article>
+            `;
         }).join('');
         lucide.createIcons();
     }
@@ -1291,7 +1472,6 @@
         renderProducts();
     }
 
-    // --- МОДАЛКА ТОВАРА ---
     function openProductModal(id) {
         const p = products.find(item => item.id === id);
         if (!p) return;
@@ -1317,16 +1497,16 @@
         container.innerHTML = sizes.map(sz => {
             const active = sz === selectedModalSize;
             return `
-                    <button
-                        type="button"
-                        onclick="selectModalSize('${sz}')"
-                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                <button
+                    type="button"
+                    onclick="selectModalSize('${sz}')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
                 active
                     ? 'bg-poizon-dark text-white border-poizon-dark'
-                    : 'bg-poizon-bg text-poizon-dark border-poizon-border hover:border-poizon-dark'
+                    : 'bg-[#F5F5F5] text-poizon-dark border-poizon-border hover:border-poizon-dark'
             }"
-                    >${sz}</button>
-                `;
+                >${sz}</button>
+            `;
         }).join('');
     }
 
@@ -1352,7 +1532,6 @@
         input.focus();
     }
 
-    // --- КОРЗИНА ---
     function addToCart(productId, size = 'M') {
         const p = products.find(item => item.id === productId);
         if (!p) return;
@@ -1413,36 +1592,35 @@
         if (cart.length === 0) {
             footer.classList.add('hidden');
             container.innerHTML = `
-                    <div class="text-center py-16 text-poizon-gray">
-                        <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto mb-3 opacity-40"></i>
-                        <p class="text-sm font-semibold">Корзина пока пуста</p>
-                        <p class="text-xs mt-1">Выберите вещь из каталога x1len shop</p>
-                    </div>
-                `;
+                <div class="text-center py-16 text-poizon-gray">
+                    <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto mb-3 opacity-40"></i>
+                    <p class="text-sm font-semibold">Корзина пока пуста</p>
+                    <p class="text-xs mt-1">Выберите вещь из каталога x1len shop</p>
+                </div>
+            `;
             lucide.createIcons();
             return;
         }
 
         footer.classList.remove('hidden');
         container.innerHTML = cart.map((item, idx) => `
-                <div class="flex gap-3.5 bg-poizon-bg/70 p-3 rounded-2xl border border-poizon-border">
-                    <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover bg-white flex-shrink-0" onerror="handleImgError(this)">
-                    <div class="flex-1 min-w-0">
-                        <div class="text-[10px] font-bold uppercase text-poizon-gray">${item.brand} • Размер ${item.size}</div>
-                        <div class="text-sm font-bold text-poizon-dark truncate">${item.title}</div>
-                        <div class="text-xs font-extrabold text-poizon-dark mt-1">${formatPrice(item.price * item.qty)}</div>
-                    </div>
-                    <div class="flex items-center gap-1.5 self-center">
-                        <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-poizon-border font-bold text-xs">-</button>
-                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-                        <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-poizon-border font-bold text-xs">+</button>
-                    </div>
+            <div class="flex gap-3.5 bg-[#F7F7F7] p-3 rounded-2xl border border-poizon-border">
+                <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover bg-white flex-shrink-0" onerror="handleImgError(this)">
+                <div class="flex-1 min-w-0">
+                    <div class="text-[10px] font-bold uppercase text-poizon-gray">${item.brand} • Размер ${item.size}</div>
+                    <div class="text-sm font-bold text-poizon-dark truncate">${item.title}</div>
+                    <div class="text-xs font-extrabold text-poizon-dark mt-1">${formatPrice(item.price * item.qty)}</div>
                 </div>
-            `).join('');
+                <div class="flex items-center gap-1.5 self-center">
+                    <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-poizon-border font-bold text-xs">-</button>
+                    <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                    <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-poizon-border font-bold text-xs">+</button>
+                </div>
+            </div>
+        `).join('');
         lucide.createIcons();
     }
 
-    // --- ЗАКАЗЫ ---
     function openCheckoutModal() {
         if (cart.length === 0) {
             showToast('Добавьте товары в корзину', true);
@@ -1492,23 +1670,22 @@
             container.innerHTML = `<p class="text-sm text-poizon-gray text-center py-8">У вас пока нет оформленных заказов.</p>`;
         } else {
             container.innerHTML = orders.map(o => `
-                    <div class="p-4 rounded-2xl border border-poizon-border bg-poizon-bg/50 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-extrabold text-poizon-dark">${o.id}</span>
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-poizon-teal text-poizon-dark">${o.status}</span>
-                        </div>
-                        <div class="text-xs text-poizon-gray">${o.createdAt} • ${o.address}</div>
-                        <div class="text-xs text-poizon-dark font-medium">
-                            ${o.items.map(i => `${i.title} (${i.size}) ×${i.qty}`).join(', ')}
-                        </div>
-                        <div class="text-sm font-black text-poizon-dark pt-1">Сумма: ${formatPrice(o.total)}</div>
+                <div class="p-4 rounded-2xl border border-poizon-border bg-[#F7F7F7] space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-poizon-dark">${o.id}</span>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-poizon-teal text-poizon-dark">${o.status}</span>
                     </div>
-                `).join('');
+                    <div class="text-xs text-poizon-gray">${o.createdAt} • ${o.address}</div>
+                    <div class="text-xs text-poizon-dark font-medium">
+                        ${o.items.map(i => `${i.title} (${i.size}) ×${i.qty}`).join(', ')}
+                    </div>
+                    <div class="text-sm font-black text-poizon-dark pt-1">Сумма: ${formatPrice(o.total)}</div>
+                </div>
+            `).join('');
         }
         openModal('ordersModal');
     }
 
-    // --- РЕГИСТРАЦИЯ И ВХОД ПОКУПАТЕЛЯ ---
     const BLOCKED_EMAIL_DOMAINS = new Set([
         'example.com', 'test.com', 'localhost', 'invalid.com', 'mailinator.com',
         'tempmail.com', '10minutemail.com', 'guerrillamail.com', 'yopmail.com'
@@ -1778,11 +1955,6 @@
         showToast('Вы вышли из аккаунта');
     }
 
-    // --- ЧАТЫ ПОКУПАТЕЛЯ И ПРОДАВЦА ---
-    function getCurrentTime() {
-        return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-    }
-
     function getBuyerThreadId() {
         return getAccountKey();
     }
@@ -1829,15 +2001,15 @@
             const isBuyer = m.sender === 'buyer';
             const who = isBuyer ? (currentUser ? escapeHtml(currentUser.name) : 'Вы') : 'Продавец';
             return `
-                    <div class="flex flex-col ${isBuyer ? 'items-end' : 'items-start'}">
-                        <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm break-words ${
+                <div class="flex flex-col ${isBuyer ? 'items-end' : 'items-start'}">
+                    <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm break-words ${
                 isBuyer
                     ? 'bg-poizon-dark text-white rounded-br-sm'
                     : 'bg-white text-poizon-dark border border-poizon-border rounded-bl-sm'
             }">${escapeHtml(m.text)}</div>
-                        <span class="text-[10px] text-poizon-gray mt-1 px-1">${who} • ${escapeHtml(m.time)}</span>
-                    </div>
-                `;
+                    <span class="text-[10px] text-poizon-gray mt-1 px-1">${who} • ${escapeHtml(m.time)}</span>
+                </div>
+            `;
         }).join('');
         container.scrollTop = container.scrollHeight;
     }
@@ -1893,27 +2065,27 @@
             const isActive = tid === activeOwnerThreadId;
             const isUnread = !!unreadThreads[tid];
             return `
-                    <button
-                        type="button"
-                        onclick="selectOwnerChatThread('${escapeHtml(tid)}')"
-                        class="w-full text-left px-4 py-3 flex items-center gap-3 transition-colors ${
+                <button
+                    type="button"
+                    onclick="selectOwnerChatThread('${escapeHtml(tid)}')"
+                    class="w-full text-left px-4 py-3 flex items-center gap-3 transition-colors ${
                 isActive ? 'bg-poizon-teal/35 text-poizon-dark' : 'hover:bg-white text-poizon-dark'
             }"
-                    >
-                        <div class="w-9 h-9 rounded-full bg-poizon-dark text-poizon-teal flex items-center justify-center font-black text-xs flex-shrink-0">
-                            ${escapeHtml(info.initials)}
+                >
+                    <div class="w-9 h-9 rounded-full bg-poizon-dark text-poizon-teal flex items-center justify-center font-black text-xs flex-shrink-0">
+                        ${escapeHtml(info.initials)}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-xs font-extrabold truncate">${escapeHtml(info.name)}</span>
+                            ${isUnread ? '<span class="w-2 h-2 rounded-full bg-rose-500 flex-shrink-0"></span>' : ''}
                         </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="text-xs font-extrabold truncate">${escapeHtml(info.name)}</span>
-                                ${isUnread ? '<span class="w-2 h-2 rounded-full bg-rose-500 flex-shrink-0"></span>' : ''}
-                            </div>
-                            <div class="text-[11px] text-poizon-gray truncate">
-                                ${lastMsg ? escapeHtml(lastMsg.text) : 'Нет сообщений'}
-                            </div>
+                        <div class="text-[11px] text-poizon-gray truncate">
+                            ${lastMsg ? escapeHtml(lastMsg.text) : 'Нет сообщений'}
                         </div>
-                    </button>
-                `;
+                    </div>
+                </button>
+            `;
         }).join('');
 
         const activeInfo = getThreadLabel(activeOwnerThreadId);
@@ -1928,15 +2100,15 @@
             msgContainer.innerHTML = activeMsgs.map(m => {
                 const isSeller = m.sender === 'seller';
                 return `
-                        <div class="flex flex-col ${isSeller ? 'items-end' : 'items-start'}">
-                            <div class="max-w-[78%] px-4 py-2.5 rounded-2xl text-sm break-words ${
+                    <div class="flex flex-col ${isSeller ? 'items-end' : 'items-start'}">
+                        <div class="max-w-[78%] px-4 py-2.5 rounded-2xl text-sm break-words ${
                     isSeller
                         ? 'bg-poizon-teal text-poizon-dark font-medium rounded-br-sm'
                         : 'bg-white text-poizon-dark border border-poizon-border rounded-bl-sm'
                 }">${escapeHtml(m.text)}</div>
-                            <span class="text-[10px] text-poizon-gray mt-1 px-1">${isSeller ? 'Вы (Продавец)' : escapeHtml(activeInfo.name)} • ${escapeHtml(m.time)}</span>
-                        </div>
-                    `;
+                        <span class="text-[10px] text-poizon-gray mt-1 px-1">${isSeller ? 'Вы (Продавец)' : escapeHtml(activeInfo.name)} • ${escapeHtml(m.time)}</span>
+                    </div>
+                `;
             }).join('');
         }
         msgContainer.scrollTop = msgContainer.scrollHeight;
@@ -1989,7 +2161,6 @@
         showToast('Диалог очищен');
     }
 
-    // --- РОЛЬ ВЛАДЕЛЬЦА И ЗАЩИТА ВХОДА ---
     function isOwnerLocked() {
         return ownerLock.lockedUntil && Date.now() < ownerLock.lockedUntil;
     }
@@ -2190,34 +2361,34 @@
         const tbody = document.getElementById('ownerProductsTableBody');
         document.getElementById('ownerProductsCount').textContent = products.length;
         tbody.innerHTML = products.map(p => `
-                <tr class="hover:bg-poizon-bg/50">
-                    <td class="py-3 px-4">
-                        <div class="flex items-center gap-3">
-                            <img src="${p.image}" alt="${p.title}" class="w-11 h-11 rounded-xl object-cover bg-poizon-bg flex-shrink-0" onerror="handleImgError(this)">
-                            <div>
-                                <div class="font-bold text-poizon-dark">${p.title}</div>
-                                <div class="text-xs text-poizon-gray">${p.brand}</div>
-                            </div>
+            <tr class="hover:bg-[#F7F7F7]">
+                <td class="py-3 px-4">
+                    <div class="flex items-center gap-3">
+                        <img src="${p.image}" alt="${p.title}" class="w-11 h-11 rounded-xl object-cover bg-[#F5F5F5] flex-shrink-0" onerror="handleImgError(this)">
+                        <div>
+                            <div class="font-bold text-poizon-dark">${p.title}</div>
+                            <div class="text-xs text-poizon-gray">${p.brand}</div>
                         </div>
-                    </td>
-                    <td class="py-3 px-4 text-xs font-semibold text-poizon-gray">${p.category}</td>
-                    <td class="py-3 px-4 font-extrabold text-poizon-dark whitespace-nowrap">${formatPrice(p.price)}</td>
-                    <td class="py-3 px-4 text-xs text-poizon-gray">${(p.sizes || []).join(', ')}</td>
-                    <td class="py-3 px-4">
-                        ${p.verified
+                    </div>
+                </td>
+                <td class="py-3 px-4 text-xs font-semibold text-poizon-gray">${p.category}</td>
+                <td class="py-3 px-4 font-extrabold text-poizon-dark whitespace-nowrap">${formatPrice(p.price)}</td>
+                <td class="py-3 px-4 text-xs text-poizon-gray">${(p.sizes || []).join(', ')}</td>
+                <td class="py-3 px-4">
+                    ${p.verified
             ? '<span class="bg-poizon-teal text-poizon-dark text-[10px] font-extrabold px-2 py-0.5 rounded-md">ПРОВЕРЕНО</span>'
-            : '<span class="bg-poizon-bg text-poizon-gray text-[10px] font-bold px-2 py-0.5 rounded-md">Обычный</span>'}
-                    </td>
-                    <td class="py-3 px-4 text-right whitespace-nowrap">
-                        <button type="button" onclick="openProductFormModal('${p.id}')" class="p-2 rounded-lg hover:bg-poizon-bg text-poizon-dark" title="Редактировать">
-                            <i data-lucide="pencil" class="w-4 h-4"></i>
-                        </button>
-                        <button type="button" onclick="deleteProduct('${p.id}')" class="p-2 rounded-lg hover:bg-rose-50 text-rose-600" title="Удалить">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
-                    </td>
-                </tr>
-            `).join('');
+            : '<span class="bg-[#F5F5F5] text-poizon-gray text-[10px] font-bold px-2 py-0.5 rounded-md">Обычный</span>'}
+                </td>
+                <td class="py-3 px-4 text-right whitespace-nowrap">
+                    <button type="button" onclick="openProductFormModal('${p.id}')" class="p-2 rounded-lg hover:bg-[#F5F5F5] text-poizon-dark" title="Редактировать">
+                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="deleteProduct('${p.id}')" class="p-2 rounded-lg hover:bg-rose-50 text-rose-600" title="Удалить">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
         lucide.createIcons();
     }
 
@@ -2230,23 +2401,23 @@
         }
         const statuses = ['Новый', 'Проверка Legit Check', 'Отправлен', 'Доставлен'];
         container.innerHTML = orders.map((o, idx) => `
-                <div class="bg-white p-5 rounded-3xl border border-poizon-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="font-extrabold text-sm text-poizon-dark">${o.id}</span>
-                            <span class="text-xs text-poizon-gray">• ${o.createdAt}</span>
-                        </div>
-                        <div class="text-xs font-semibold text-poizon-dark">${o.customerName} (${o.contact}) — ${o.address}</div>
-                        <div class="text-xs text-poizon-gray">${o.items.map(i => `${i.title} [${i.size}] ×${i.qty}`).join(', ')}</div>
-                        <div class="text-sm font-black text-poizon-dark">Итого: ${formatPrice(o.total)}</div>
+            <div class="bg-white p-5 rounded-3xl border border-poizon-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-extrabold text-sm text-poizon-dark">${o.id}</span>
+                        <span class="text-xs text-poizon-gray">• ${o.createdAt}</span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <select onchange="updateOrderStatus(${idx}, this.value)" class="bg-poizon-bg border border-poizon-border rounded-xl px-3 py-2 text-xs font-bold text-poizon-dark">
-                            ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
-                        </select>
-                    </div>
+                    <div class="text-xs font-semibold text-poizon-dark">${o.customerName} (${o.contact}) — ${o.address}</div>
+                    <div class="text-xs text-poizon-gray">${o.items.map(i => `${i.title} [${i.size}] ×${i.qty}`).join(', ')}</div>
+                    <div class="text-sm font-black text-poizon-dark">Итого: ${formatPrice(o.total)}</div>
                 </div>
-            `).join('');
+                <div class="flex items-center gap-2">
+                    <select onchange="updateOrderStatus(${idx}, this.value)" class="bg-[#F5F5F5] border border-poizon-border rounded-xl px-3 py-2 text-xs font-bold text-poizon-dark">
+                        ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                    </select>
+                </div>
+            </div>
+        `).join('');
     }
 
     function updateOrderStatus(index, status) {
@@ -2319,20 +2490,79 @@
         if (searchContainer && !searchContainer.contains(e.target)) {
             closeSearchDropdown();
         }
-    });
 
-    ['productModal', 'ownerLoginModal', 'userAuthModal', 'productFormModal', 'ordersModal', 'checkoutModal'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-            el.addEventListener('click', (e) => {
-                if (e.target.id === id) closeModal(id);
-            });
+        const actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+            const action = actionBtn.dataset.action;
+            const fn = window[action];
+            if (typeof fn === 'function') {
+                fn();
+            }
         }
     });
 
-    applyRoleUI();
-    renderBuyerChat();
-    updateOwnerUnreadBadge();
+    Object.assign(window, {
+        goHome,
+        scrollToCatalog,
+        openSearchDropdown,
+        closeSearchDropdown,
+        selectCategory,
+        handleSearch,
+        clearSearch,
+        quickSearchTerm,
+        handleSort,
+        toggleFavoritesFilter,
+        resetFilters,
+        toggleFavorite,
+        openProductModal,
+        selectModalSize,
+        addSelectedSizeToCart,
+        askSellerAboutCurrentProduct,
+        addToCart,
+        updateCartQty,
+        openCart,
+        closeCart,
+        openCheckoutModal,
+        submitOrder,
+        openOrdersModal,
+        openUserAuthModal,
+        switchAuthMode,
+        openGoogleAuthPrompt,
+        closeGoogleAuthPrompt,
+        completeGoogleAuth,
+        handleUserAuth,
+        logoutUser,
+        toggleChatWidget,
+        sendBuyerMessage,
+        selectOwnerChatThread,
+        sendOwnerMessage,
+        clearActiveChatThread,
+        handleRoleButtonClick,
+        submitOwnerLogin,
+        switchOwnerTab,
+        openProductFormModal,
+        saveProductForm,
+        deleteProduct,
+        updateOrderStatus,
+        resetDemoData
+    });
+
+    function initApp() {
+        try {
+            applyRoleUI();
+            renderBuyerChat();
+            updateOwnerUnreadBadge();
+        } catch (err) {
+            console.error('Ошибка инициализации магазина:', err);
+            showToast('Ошибка загрузки интерфейса, обновите страницу', true);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+        initApp();
+    }
 </script>
 </body>
 </html>
