@@ -1,0 +1,2338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>x1len shop — Оригинальная одежда и кроссовки</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        poizon: {
+                            teal: '#C6F732',
+                            tealHover: '#B5E622',
+                            tealLight: '#F2FCE0',
+                            dark: '#111111',
+                            gray: '#6E6D67',
+                            bg: '#F7F6F2',
+                            card: '#FFFFFF',
+                            border: '#E5E3DC'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F7F6F2;
+            color: #111111;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(16px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.25s ease-out forwards;
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.04);
+        }
+        .product-img {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-poizon-teal selection:text-poizon-dark">
+
+<!-- ШАПКА САЙТА -->
+<header class="sticky top-0 z-40 bg-poizon-bg/95 backdrop-blur-md border-b border-poizon-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+        <!-- Логотип -->
+        <div class="flex items-center gap-2.5 cursor-pointer flex-shrink-0" onclick="goHome()">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-poizon-dark flex items-center justify-center shadow-sm">
+                <span class="text-poizon-teal font-black text-lg tracking-tighter">X1</span>
+            </div>
+            <div class="hidden sm:flex flex-col leading-none">
+                    <span class="font-extrabold text-lg sm:text-xl tracking-tight text-poizon-dark">
+                        x1len <span class="bg-poizon-teal text-poizon-dark px-1.5 py-0.5 rounded-md text-xs align-middle ml-0.5">shop</span>
+                    </span>
+                <span class="text-[10px] font-semibold text-poizon-gray tracking-widest uppercase mt-0.5">Legit Check Store</span>
+            </div>
+        </div>
+
+        <!-- Поиск с выпадающими категориями (виден в режиме покупателя) -->
+        <div id="searchContainer" class="relative flex-1 max-w-md mx-2">
+            <div class="relative flex items-center bg-white border border-poizon-border focus-within:border-poizon-dark rounded-xl transition-all">
+                <i data-lucide="search" class="w-4 h-4 text-poizon-gray ml-3.5 flex-shrink-0"></i>
+                <span id="activeCategoryBadge" class="hidden items-center gap-1 bg-poizon-dark text-white text-[11px] font-bold px-2 py-0.5 rounded-md ml-2 flex-shrink-0">
+                        <span id="activeCategoryBadgeText"></span>
+                        <button type="button" onclick="event.stopPropagation(); selectCategory('Все')" class="hover:text-poizon-teal" title="Сбросить категорию">
+                            <i data-lucide="x" class="w-3 h-3"></i>
+                        </button>
+                    </span>
+                <input
+                        id="searchInput"
+                        type="text"
+                        onfocus="openSearchDropdown()"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Кроссовки, худи, парка..."
+                        class="w-full bg-transparent px-3 py-2 text-sm text-poizon-dark placeholder-poizon-gray/70 focus:outline-none"
+                >
+                <button
+                        id="clearSearchBtn"
+                        type="button"
+                        onclick="clearSearch()"
+                        class="hidden pr-3 text-poizon-gray hover:text-poizon-dark"
+                        title="Очистить поиск"
+                >
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Выпадающая панель категорий и подсказок -->
+            <div id="searchDropdown" class="hidden absolute left-0 right-0 mt-2 bg-white border border-poizon-border rounded-2xl shadow-xl p-4 z-50 animate-slide-up">
+                <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-poizon-gray">Категории каталога</span>
+                    <button type="button" onclick="closeSearchDropdown()" class="text-[11px] font-semibold text-poizon-gray hover:text-poizon-dark">
+                        Закрыть
+                    </button>
+                </div>
+                <div id="categoryChips" class="flex flex-wrap gap-1.5 mb-3.5"></div>
+                <div class="border-t border-poizon-border pt-3 flex items-center justify-between gap-2 text-xs text-poizon-gray">
+                    <span>Быстрый фильтр:</span>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="quickSearchTerm('Track')" class="px-2.5 py-1 rounded-lg bg-poizon-bg hover:bg-poizon-teal hover:text-poizon-dark font-semibold text-poizon-dark transition-colors">Track 01</button>
+                        <button type="button" onclick="quickSearchTerm('Heavy')" class="px-2.5 py-1 rounded-lg bg-poizon-bg hover:bg-poizon-teal hover:text-poizon-dark font-semibold text-poizon-dark transition-colors">Heavy 480</button>
+                        <button type="button" onclick="quickSearchTerm('Shell')" class="px-2.5 py-1 rounded-lg bg-poizon-bg hover:bg-poizon-teal hover:text-poizon-dark font-semibold text-poizon-dark transition-colors">Shell</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Действия в шапке -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+            <!-- Ссылка на Telegram канал -->
+            <a
+                    href="https://t.me/x1len_shop"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center gap-1.5 bg-poizon-tealLight hover:bg-poizon-teal text-poizon-dark font-bold text-xs px-2.5 sm:px-3 py-2.5 rounded-xl border border-poizon-teal transition-all active:scale-95"
+                    title="Telegram канал x1len shop"
+            >
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <span class="hidden md:inline">Telegram</span>
+            </a>
+
+            <!-- Действия покупателя -->
+            <div id="buyerActions" class="flex items-center gap-1 sm:gap-1.5">
+                <button
+                        id="userAuthBtn"
+                        type="button"
+                        onclick="openUserAuthModal()"
+                        class="flex items-center gap-1.5 bg-white hover:bg-poizon-bg text-poizon-dark border border-poizon-border font-semibold text-xs px-2.5 sm:px-3 py-2 rounded-xl transition-all active:scale-95"
+                        title="Аккаунт покупателя: вход или регистрация"
+                >
+                    <span id="userStatusDot" class="w-2 h-2 rounded-full bg-gray-300 flex-shrink-0"></span>
+                    <i data-lucide="user" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                    <span id="userAuthBtnText" class="max-w-[110px] truncate">Войти</span>
+                </button>
+
+                <button
+                        id="favNavBtn"
+                        type="button"
+                        onclick="toggleFavoritesFilter()"
+                        class="relative p-2.5 rounded-xl bg-white hover:bg-poizon-bg border border-poizon-border text-poizon-dark transition-colors"
+                        title="Избранное"
+                >
+                    <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span id="favBadge" class="hidden absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+
+                <button
+                        type="button"
+                        onclick="openOrdersModal()"
+                        class="relative p-2.5 rounded-xl bg-white hover:bg-poizon-bg border border-poizon-border text-poizon-dark transition-colors"
+                        title="Мои заказы"
+                >
+                    <i data-lucide="package" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                    <span id="ordersBadge" class="hidden absolute -top-1 -right-1 bg-poizon-dark text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+
+                <button
+                        type="button"
+                        onclick="openCart()"
+                        class="relative flex items-center gap-2 bg-poizon-dark hover:bg-black text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl transition-all active:scale-95 shadow-sm"
+                >
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-poizon-teal"></i>
+                    <span class="hidden md:inline">Корзина</span>
+                    <span id="cartBadge" class="bg-poizon-teal text-poizon-dark text-[11px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+                </button>
+            </div>
+
+            <!-- Бейдж режима владельца -->
+            <div id="adminBannerHeader" class="hidden items-center gap-2">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 bg-poizon-teal text-poizon-dark text-xs font-extrabold px-3 py-1.5 rounded-xl">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        Режим владельца
+                    </span>
+            </div>
+
+            <!-- Переключатель роли Покупатель / Владелец -->
+            <button
+                    id="roleSwitchBtn"
+                    type="button"
+                    onclick="handleRoleButtonClick()"
+                    class="flex items-center gap-1.5 border border-poizon-border bg-white hover:bg-poizon-bg text-poizon-dark font-semibold text-xs px-3 py-2.5 rounded-xl transition-all active:scale-95"
+                    title="Переключить режим Покупатель / Владелец"
+            >
+                <i id="roleSwitchIcon" data-lucide="lock" class="w-3.5 h-3.5"></i>
+                <span id="roleSwitchText">Владелец</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- ОСНОВНОЙ КОНТЕНТ: РЕЖИМ ПОКУПАТЕЛЯ -->
+<main id="buyerView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Заголовок каталога и сортировка -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-poizon-border">
+        <div>
+            <div class="flex items-center gap-2">
+                <h1 id="catalogTitle" class="text-xl sm:text-2xl font-black tracking-tight text-poizon-dark">Поставка / 26</h1>
+                <span class="bg-poizon-teal text-poizon-dark text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md">Оригинал</span>
+            </div>
+            <p class="text-xs sm:text-sm text-poizon-gray mt-0.5">
+                x1len shop — витрина проверенного стритвира. Выберите размер и оформите заказ или напишите продавцу.
+            </p>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-3">
+            <span id="productsCount" class="text-xs font-semibold text-poizon-gray">0 вещей</span>
+            <select
+                    id="sortSelect"
+                    onchange="handleSort(this.value)"
+                    class="bg-white border border-poizon-border rounded-xl px-3 py-2 text-xs font-semibold text-poizon-dark focus:outline-none focus:border-poizon-dark cursor-pointer"
+            >
+                <option value="default">Сначала новые</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="popular">По популярности</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Сетка товаров -->
+    <div id="productsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+
+    <!-- Пустое состояние -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-poizon-border mt-4">
+        <div class="w-14 h-14 rounded-2xl bg-poizon-bg flex items-center justify-center mx-auto mb-3 text-poizon-gray">
+            <i data-lucide="search-x" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-base font-bold text-poizon-dark mb-1">Ничего не найдено</h3>
+        <p class="text-sm text-poizon-gray mb-4">Попробуйте изменить запрос или сбросить выбранный фильтр.</p>
+        <button type="button" onclick="resetFilters()" class="bg-poizon-dark text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-black transition-colors">
+            Сбросить фильтры
+        </button>
+    </div>
+</main>
+
+<!-- ОСНОВНОЙ КОНТЕНТ: ПАНЕЛЬ ВЛАДЕЛЬЦА -->
+<main id="ownerView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+            <h1 class="text-2xl font-black text-poizon-dark tracking-tight">Панель управления владельца</h1>
+            <p class="text-sm text-poizon-gray">Управление каталогом x1len shop, заказами покупателей и чатом поддержки</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="openProductFormModal()" class="flex items-center gap-1.5 bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition-all active:scale-95">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                Добавить товар
+            </button>
+            <button type="button" onclick="resetDemoData()" class="flex items-center gap-1.5 bg-white hover:bg-rose-50 text-poizon-gray hover:text-rose-600 border border-poizon-border font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                Сбросить демо-данные
+            </button>
+        </div>
+    </div>
+
+    <!-- Вкладки панели владельца -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar mb-6 pb-1">
+        <button type="button" data-owner-tab="products" onclick="switchOwnerTab('products')" class="owner-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-extrabold bg-poizon-dark text-white transition-all whitespace-nowrap">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>Товары</span>
+            <span id="ownerProductsCount" class="bg-poizon-teal text-poizon-dark px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+        <button type="button" data-owner-tab="orders" onclick="switchOwnerTab('orders')" class="owner-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-poizon-gray border border-poizon-border hover:text-poizon-dark transition-all whitespace-nowrap">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+            <span>Заказы</span>
+            <span id="ownerOrdersCount" class="bg-poizon-bg text-poizon-dark px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+        <button type="button" data-owner-tab="chat" onclick="switchOwnerTab('chat')" class="owner-tab-btn relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-poizon-gray border border-poizon-border hover:text-poizon-dark transition-all whitespace-nowrap">
+            <i data-lucide="message-square" class="w-4 h-4"></i>
+            <span>Чаты с покупателями</span>
+            <span id="ownerChatUnreadBadge" class="hidden w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+        </button>
+        <button type="button" data-owner-tab="analytics" onclick="switchOwnerTab('analytics')" class="owner-tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-poizon-gray border border-poizon-border hover:text-poizon-dark transition-all whitespace-nowrap">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span>Аналитика</span>
+        </button>
+    </div>
+
+    <!-- Вкладка 1: Таблица товаров владельца -->
+    <div id="ownerTab-products" class="owner-tab-panel space-y-4">
+        <div class="bg-white rounded-3xl border border-poizon-border overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead class="bg-poizon-bg/70 border-b border-poizon-border text-[11px] font-extrabold uppercase tracking-wider text-poizon-gray">
+                    <tr>
+                        <th class="py-3.5 px-4">Товар</th>
+                        <th class="py-3.5 px-4">Категория</th>
+                        <th class="py-3.5 px-4">Цена</th>
+                        <th class="py-3.5 px-4">Размеры</th>
+                        <th class="py-3.5 px-4">Статус</th>
+                        <th class="py-3.5 px-4 text-right">Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody id="ownerProductsTableBody" class="divide-y divide-poizon-border/70"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладка 2: Заказы -->
+    <div id="ownerTab-orders" class="owner-tab-panel hidden space-y-4">
+        <div id="ownerOrdersList" class="space-y-3"></div>
+    </div>
+
+    <!-- Вкладка 3: Чаты продавца с покупателями -->
+    <div id="ownerTab-chat" class="owner-tab-panel hidden">
+        <div class="bg-white rounded-3xl border border-poizon-border overflow-hidden grid grid-cols-1 md:grid-cols-12 h-[540px]">
+            <!-- Список покупателей -->
+            <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-poizon-border bg-poizon-bg/50 flex flex-col max-h-[200px] md:max-h-none">
+                <div class="px-4 py-3.5 border-b border-poizon-border flex items-center justify-between">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-poizon-dark">Покупатели</span>
+                    <span id="ownerThreadsCount" class="text-[11px] font-bold bg-white px-2 py-0.5 rounded-full border border-poizon-border text-poizon-gray">0</span>
+                </div>
+                <div id="ownerChatThreadsList" class="flex-1 overflow-y-auto divide-y divide-poizon-border/60"></div>
+            </div>
+
+            <!-- Активный диалог с выбранным покупателем -->
+            <div class="md:col-span-8 flex flex-col min-h-0">
+                <div class="px-5 py-3.5 border-b border-poizon-border flex items-center justify-between bg-poizon-bg/30">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="activeThreadAvatar" class="w-9 h-9 rounded-full bg-poizon-dark text-poizon-teal flex items-center justify-center font-black text-xs flex-shrink-0">
+                            П
+                        </div>
+                        <div class="min-w-0">
+                            <div id="activeThreadTitle" class="font-bold text-sm text-poizon-dark truncate">Выберите покупателя</div>
+                            <div id="activeThreadSubtitle" class="text-[11px] text-poizon-gray truncate">Диалог покупателя и продавца x1len shop</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="clearActiveChatThread()" class="text-xs font-semibold text-rose-600 hover:underline flex-shrink-0">
+                        Очистить диалог
+                    </button>
+                </div>
+                <div id="ownerChatMessages" class="flex-1 overflow-y-auto p-5 space-y-3 bg-poizon-bg/20"></div>
+                <form onsubmit="sendOwnerMessage(event)" class="p-3.5 border-t border-poizon-border bg-white flex items-center gap-2">
+                    <input
+                            id="ownerChatInput"
+                            type="text"
+                            placeholder="Напишите ответ выбранному покупателю..."
+                            class="flex-1 bg-poizon-bg border border-poizon-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-poizon-dark"
+                            required
+                    >
+                    <button type="submit" class="bg-poizon-dark hover:bg-black text-white font-bold text-sm px-5 py-2.5 rounded-xl flex items-center gap-1.5 transition-colors">
+                        <span>Ответить</span>
+                        <i data-lucide="send" class="w-4 h-4 text-poizon-teal"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладка 4: Аналитика -->
+    <div id="ownerTab-analytics" class="owner-tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-3xl border border-poizon-border">
+                <div class="text-xs font-semibold text-poizon-gray mb-1">Выручка по заказам</div>
+                <div id="statRevenue" class="text-2xl font-black text-poizon-dark">0 ₽</div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-poizon-border">
+                <div class="text-xs font-semibold text-poizon-gray mb-1">Всего заказов</div>
+                <div id="statOrdersCount" class="text-2xl font-black text-poizon-dark">0</div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-poizon-border">
+                <div class="text-xs font-semibold text-poizon-gray mb-1">Позиций в каталоге</div>
+                <div id="statProductsCount" class="text-2xl font-black text-poizon-dark">0</div>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-poizon-border">
+                <div class="text-xs font-semibold text-poizon-gray mb-1">Сообщений в чате</div>
+                <div id="statMessagesCount" class="text-2xl font-black text-poizon-dark">0</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="bg-white border-t border-poizon-border mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-poizon-gray">
+        <div class="flex items-center flex-wrap gap-2">
+            <span class="font-extrabold text-poizon-dark">x1len <span class="bg-poizon-teal px-1 rounded text-poizon-dark">shop</span></span>
+            <span>•</span>
+            <a href="https://t.me/x1len_shop" target="_blank" rel="noopener noreferrer" class="font-bold text-poizon-dark hover:underline flex items-center gap-1">
+                <i data-lucide="send" class="w-3 h-3"></i>
+                @x1len_shop
+            </a>
+            <span>•</span>
+            <span>Все данные сохраняются локально в браузере</span>
+        </div>
+        <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1 text-poizon-dark font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-poizon-teal"></span>
+                    Legit Check Verified
+                </span>
+        </div>
+    </div>
+</footer>
+
+<!-- КНОПКА И ВИДЖЕТ ЧАТА ДЛЯ ПОКУПАТЕЛЯ -->
+<button
+        id="chatFab"
+        type="button"
+        onclick="toggleChatWidget()"
+        class="fixed bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2.5 bg-poizon-dark hover:bg-black text-white font-bold text-sm px-4 py-3.5 rounded-full shadow-xl transition-all hover:scale-105 active:scale-95"
+>
+    <div class="relative flex items-center justify-center">
+        <i data-lucide="message-circle" class="w-5 h-5 text-poizon-teal"></i>
+        <span id="buyerChatDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-poizon-dark"></span>
+    </div>
+    <span>Чат с продавцом</span>
+</button>
+
+<!-- ВИДЖЕТ ЧАТА ДЛЯ ПОКУПАТЕЛЯ -->
+<div id="chatWidget" class="hidden fixed bottom-6 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[370px] h-[500px] max-h-[82vh] bg-white rounded-3xl shadow-2xl border border-poizon-border flex flex-col overflow-hidden animate-slide-up">
+    <div class="px-5 py-4 bg-poizon-dark text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-poizon-teal flex items-center justify-center font-black text-poizon-dark text-sm">
+                X1
+            </div>
+            <div>
+                <div class="font-bold text-sm leading-tight">Продавец x1len shop</div>
+                <div class="text-[11px] text-poizon-teal flex items-center gap-1 mt-0.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-poizon-teal"></span> Онлайн
+                </div>
+            </div>
+        </div>
+        <button type="button" onclick="toggleChatWidget()" class="p-1.5 rounded-lg hover:bg-white/10 text-gray-300 hover:text-white transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <div id="buyerChatMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-poizon-bg/60"></div>
+
+    <form onsubmit="sendBuyerMessage(event)" class="p-3 bg-white border-t border-poizon-border flex items-center gap-2">
+        <input
+                id="buyerChatInput"
+                type="text"
+                placeholder="Спросить о размере или наличии..."
+                class="flex-1 bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-poizon-dark"
+                required
+        >
+        <button type="submit" class="bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark p-2.5 rounded-xl transition-colors flex-shrink-0" title="Отправить">
+            <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+    </form>
+</div>
+
+<!-- ВЫДВИЖНАЯ КОРЗИНА -->
+<div id="cartBackdrop" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs hidden transition-opacity"></div>
+<aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 border-b border-poizon-border flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-poizon-dark"></i>
+            <h2 class="text-lg font-extrabold text-poizon-dark">Корзина</h2>
+            <span id="cartDrawerCount" class="text-xs font-bold bg-poizon-bg text-poizon-gray px-2 py-0.5 rounded-full">0</span>
+        </div>
+        <button type="button" onclick="closeCart()" class="p-2 rounded-xl hover:bg-poizon-bg text-poizon-gray hover:text-poizon-dark transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div id="cartFooter" class="p-6 border-t border-poizon-border bg-poizon-bg/50 space-y-4">
+        <div class="flex items-center justify-between text-sm">
+            <span class="text-poizon-gray font-medium">Проверка оригинальности</span>
+            <span class="font-bold text-poizon-dark">Бесплатно</span>
+        </div>
+        <div class="flex items-center justify-between text-base font-extrabold text-poizon-dark pt-2 border-t border-poizon-border">
+            <span>Итого</span>
+            <span id="cartTotalPrice">0 ₽</span>
+        </div>
+        <button type="button" onclick="openCheckoutModal()" class="w-full bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark font-extrabold py-3.5 rounded-2xl text-sm shadow-sm transition-all active:scale-[0.99]">
+            Оформить заказ
+        </button>
+    </div>
+</aside>
+
+<!-- МОДАЛКА: Карточка товара -->
+<div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-slide-up grid grid-cols-1 md:grid-cols-2 relative">
+        <button type="button" onclick="closeModal('productModal')" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-poizon-dark flex items-center justify-center shadow-sm">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="bg-poizon-bg flex items-center justify-center p-6 min-h-[260px]">
+            <img id="modalProductImg" src="" alt="" class="max-h-72 w-full object-contain rounded-2xl" onerror="handleImgError(this)">
+        </div>
+
+        <div class="p-6 flex flex-col justify-between space-y-4">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span id="modalProductBrand" class="text-xs font-extrabold uppercase tracking-wider text-poizon-gray"></span>
+                    <span id="modalProductAuth" class="bg-poizon-teal text-poizon-dark text-[10px] font-extrabold px-2 py-0.5 rounded-md">ПРОВЕРЕНО</span>
+                </div>
+                <h2 id="modalProductTitle" class="text-xl font-black text-poizon-dark leading-snug"></h2>
+                <div id="modalProductPrice" class="text-2xl font-black text-poizon-dark mt-2"></div>
+                <p id="modalProductDesc" class="text-xs sm:text-sm text-poizon-gray mt-3 leading-relaxed"></p>
+
+                <div class="mt-4">
+                    <div class="text-xs font-bold text-poizon-dark mb-2">Выберите размер:</div>
+                    <div id="modalProductSizes" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="space-y-2 pt-2">
+                <button type="button" onclick="addSelectedSizeToCart()" class="w-full bg-poizon-dark hover:bg-black text-white font-bold py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-poizon-teal"></i>
+                    <span>Добавить в корзину</span>
+                </button>
+                <button type="button" onclick="askSellerAboutCurrentProduct()" class="w-full bg-poizon-bg hover:bg-poizon-border/60 text-poizon-dark font-bold py-2.5 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Задать вопрос продавцу</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА: Регистрация и вход покупателя -->
+<div id="userAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-poizon-teal text-poizon-dark flex items-center justify-center">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 id="userAuthTitle" class="text-base font-extrabold text-poizon-dark">Аккаунт покупателя</h2>
+                    <p class="text-[11px] text-poizon-gray">x1len shop</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeModal('userAuthModal')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="userProfilePanel" class="hidden space-y-4">
+            <div class="bg-poizon-bg rounded-2xl p-4 space-y-1.5 border border-poizon-border">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="text-sm font-extrabold text-poizon-dark" id="profileUserName">Имя</div>
+                    <span id="profileAuthProvider" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-poizon-teal text-poizon-dark">Email</span>
+                </div>
+                <div class="text-xs text-poizon-gray" id="profileUserEmail">email@example.com</div>
+                <div class="text-xs text-poizon-gray" id="profileUserPhone"></div>
+            </div>
+            <button type="button" onclick="logoutUser()" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold py-3 rounded-xl text-sm transition-colors">
+                Выйти из аккаунта
+            </button>
+        </div>
+
+        <div id="userAuthForms">
+            <div class="flex bg-poizon-bg p-1 rounded-xl mb-4 border border-poizon-border">
+                <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white text-poizon-dark shadow-sm transition-all">Вход</button>
+                <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')" class="flex-1 py-2 text-xs font-bold rounded-lg text-poizon-gray transition-all">Регистрация</button>
+            </div>
+
+            <!-- Быстрый вход / регистрация через Google -->
+            <button
+                    type="button"
+                    onclick="openGoogleAuthPrompt()"
+                    class="w-full mb-3.5 bg-white hover:bg-poizon-bg text-poizon-dark border border-poizon-border font-bold py-2.5 px-3.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2 shadow-2xs"
+            >
+                <span class="w-4 h-4 rounded-full bg-poizon-dark text-poizon-teal font-black text-[10px] flex items-center justify-center">G</span>
+                <span>Продолжить через Google</span>
+            </button>
+
+            <!-- Панель выбора / ввода Google-аккаунта -->
+            <div id="googleQuickPanel" class="hidden mb-3.5 p-3 rounded-2xl bg-poizon-bg border border-poizon-border space-y-2.5">
+                <div class="text-[11px] font-bold text-poizon-dark">Вход / регистрация через Google аккаунт:</div>
+                <input
+                        type="email"
+                        id="googleEmailInput"
+                        placeholder="name@gmail.com"
+                        class="w-full bg-white border border-poizon-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-poizon-dark"
+                >
+                <input
+                        type="text"
+                        id="googleNameInput"
+                        placeholder="Ваше имя в Google (необязательно)"
+                        class="w-full bg-white border border-poizon-border rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-poizon-dark"
+                >
+                <div class="flex items-center gap-2">
+                    <button
+                            type="button"
+                            onclick="completeGoogleAuth()"
+                            class="flex-1 bg-poizon-dark hover:bg-black text-white font-bold py-2 rounded-xl text-xs transition-colors"
+                    >
+                        Подтвердить Google
+                    </button>
+                    <button
+                            type="button"
+                            onclick="closeGoogleAuthPrompt()"
+                            class="px-3 py-2 rounded-xl text-xs font-semibold text-poizon-gray hover:bg-white"
+                    >
+                        Отмена
+                    </button>
+                </div>
+            </div>
+
+            <div class="relative flex items-center justify-center my-3">
+                <div class="border-t border-poizon-border w-full"></div>
+                <span class="bg-white px-2.5 text-[10px] font-bold uppercase tracking-wider text-poizon-gray">или по почте и телефону</span>
+                <div class="border-t border-poizon-border w-full"></div>
+            </div>
+
+            <form id="userAuthForm" onsubmit="handleUserAuth(event)" class="space-y-3">
+                <div id="authNameWrap" class="hidden">
+                    <label class="block text-xs font-bold text-poizon-dark mb-1">Ваше имя *</label>
+                    <input type="text" id="authName" placeholder="Александр" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-poizon-dark mb-1">Реальная почта (Email) *</label>
+                    <input type="email" id="authEmail" required placeholder="you@gmail.com" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div id="authPhoneWrap" class="hidden">
+                    <label class="block text-xs font-bold text-poizon-dark mb-1">Номер телефона *</label>
+                    <input type="tel" id="authPhone" placeholder="+7 999 123-45-67" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-poizon-dark mb-1">Пароль *</label>
+                    <input type="password" id="authPassword" required minlength="6" placeholder="Минимум 6 символов" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+                <p id="userAuthError" class="hidden text-xs text-rose-500 font-medium"></p>
+                <button type="submit" id="userAuthSubmitBtn" class="w-full bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark font-bold py-3 rounded-xl text-sm transition-all shadow-sm">
+                    Войти
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА: Вход для владельца -->
+<div id="ownerLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-poizon-dark text-poizon-teal flex items-center justify-center">
+                    <i data-lucide="shield" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="text-base font-extrabold text-poizon-dark">Вход для владельца</h2>
+                    <p class="text-[11px] text-poizon-gray">Управление каталогом и заказами</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeModal('ownerLoginModal')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <form onsubmit="submitOwnerLogin(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-poizon-dark mb-1.5">Пароль администратора</label>
+                <input
+                        id="ownerPasswordInput"
+                        type="password"
+                        required
+                        placeholder="Введите пароль (admin)"
+                        class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-poizon-dark"
+                >
+                <p id="ownerLoginError" class="hidden text-xs text-rose-500 font-medium mt-1.5">Неверный пароль. Подсказка: admin</p>
+            </div>
+            <button type="submit" id="ownerLoginSubmitBtn" class="w-full bg-poizon-dark hover:bg-black text-white font-bold py-3 rounded-xl text-sm transition-colors">
+                Войти в панель владельца
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- МОДАЛКА: Создание / редактирование товара (только владелец) -->
+<div id="productFormModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between mb-5">
+            <h2 id="productFormTitle" class="text-lg font-extrabold text-poizon-dark">Новый товар</h2>
+            <button type="button" onclick="closeModal('productFormModal')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <form onsubmit="saveProductForm(event)" class="space-y-4">
+            <input type="hidden" id="editProductId">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-poizon-dark mb-1">Бренд *</label>
+                    <input type="text" id="prodBrand" required placeholder="КСИЛЕН / СЕВЕР" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-poizon-dark mb-1">Категория *</label>
+                    <select id="prodCategory" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                        <option value="Кроссовки">Кроссовки</option>
+                        <option value="Худи">Худи</option>
+                        <option value="Куртки">Куртки</option>
+                        <option value="Футболки">Футболки</option>
+                        <option value="Брюки">Брюки</option>
+                        <option value="Аксессуары">Аксессуары</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-poizon-dark mb-1">Название товара *</label>
+                <input type="text" id="prodTitle" required placeholder="Например: Кроссовки Track 01" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-bold text-poizon-dark mb-1">Цена (₽) *</label>
+                    <input type="number" id="prodPrice" required min="100" step="50" placeholder="14900" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-poizon-dark mb-1">Размеры (через запятую) *</label>
+                    <input type="text" id="prodSizes" required placeholder="S, M, L, XL или 41, 42, 43, 44" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-poizon-dark mb-1">Ссылка на фото (URL)</label>
+                <input type="url" id="prodImage" placeholder="https://..." class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-poizon-dark mb-1">Описание</label>
+                <textarea id="prodDesc" rows="2" placeholder="Материалы, посадка, детали проверки..." class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2 text-sm"></textarea>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-bold text-poizon-dark cursor-pointer">
+                <input type="checkbox" id="prodVerified" checked class="rounded accent-poizon-dark w-4 h-4">
+                <span>Отметить как «ПРОВЕРЕНО» (Legit Check)</span>
+            </label>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal('productFormModal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-poizon-gray hover:bg-poizon-bg">Отмена</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark shadow-sm">Сохранить товар</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- МОДАЛКА: Оформление заказа -->
+<div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl animate-slide-up">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-extrabold text-poizon-dark">Оформление заказа</h2>
+            <button type="button" onclick="closeModal('checkoutModal')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <form onsubmit="submitOrder(event)" class="space-y-3.5">
+            <div>
+                <label class="block text-xs font-bold text-poizon-dark mb-1">Ваше имя *</label>
+                <input type="text" id="orderName" required placeholder="Александр" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-poizon-dark mb-1">Телефон или @username в Telegram *</label>
+                <input type="text" id="orderContact" required placeholder="+7 999 000-00-00 или @username" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-poizon-dark mb-1">Город и пункт выдачи / адрес *</label>
+                <input type="text" id="orderAddress" required placeholder="Москва, СДЭК / адрес" class="w-full bg-poizon-bg border border-poizon-border rounded-xl px-3.5 py-2.5 text-sm">
+            </div>
+            <div class="bg-poizon-bg rounded-2xl p-3.5 flex items-center justify-between text-sm font-extrabold">
+                <span>К оплате:</span>
+                <span id="checkoutTotal" class="text-base">0 ₽</span>
+            </div>
+            <button type="submit" class="w-full bg-poizon-teal hover:bg-poizon-tealHover text-poizon-dark font-extrabold py-3.5 rounded-xl text-sm shadow-sm transition-all">
+                Подтвердить заказ
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- МОДАЛКА: Заказы покупателя -->
+<div id="ordersModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-slide-up max-h-[85vh] flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-extrabold text-poizon-dark">Мои заказы</h2>
+            <button type="button" onclick="closeModal('ordersModal')" class="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="buyerOrdersList" class="overflow-y-auto space-y-3 flex-1 pr-1"></div>
+    </div>
+</div>
+
+<!-- TOAST УВЕДОМЛЕНИЕ -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden bg-poizon-dark text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-xl items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-poizon-teal"></span>
+    <span id="toastText"></span>
+</div>
+
+<script>
+    const CATEGORIES = ['Все', 'Кроссовки', 'Худи', 'Куртки', 'Футболки', 'Брюки', 'Аксессуары'];
+    const DEFAULT_PRODUCTS = [
+        {
+            id: 'p-1',
+            brand: 'КСИЛЕН',
+            category: 'Кроссовки',
+            title: 'Кроссовки Track 01',
+            price: 18900,
+            sizes: ['40', '41', '42', '43', '44'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Track+01',
+            desc: 'Объёмная пара Track 01 с усиленной подошвой и фирменной отделкой x1len shop.',
+            verified: true,
+            popular: 98
+        },
+        {
+            id: 'p-2',
+            brand: 'КСИЛЕН',
+            category: 'Кроссовки',
+            title: 'Кроссовки Night Mesh',
+            price: 16400,
+            sizes: ['40', '41', '42', '43', '44'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Night+Mesh',
+            desc: 'Дышащий сетчатый верх и амортизирующая подошва для повседневной носки.',
+            verified: true,
+            popular: 91
+        },
+        {
+            id: 'p-3',
+            brand: 'КСИЛЕН',
+            category: 'Кроссовки',
+            title: 'Кроссовки Court Low',
+            price: 12900,
+            sizes: ['39', '40', '41', '42', '43'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Court+Low',
+            desc: 'Низкие кеды в минималистичном стиле с контрастной подошвой.',
+            verified: true,
+            popular: 89
+        },
+        {
+            id: 'p-4',
+            brand: 'СЕВЕР',
+            category: 'Худи',
+            title: 'Худи Heavy 480',
+            price: 11900,
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Heavy+480',
+            desc: 'Плотный футер 480 г/м², оверсайз-крой и глубокий капюшон без шнурков.',
+            verified: true,
+            popular: 95
+        },
+        {
+            id: 'p-5',
+            brand: 'СЕВЕР',
+            category: 'Куртки',
+            title: 'Парка Shell',
+            price: 27400,
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Parka+Shell',
+            desc: 'Удлинённая защитная парка с ветрозащитной планкой и вместительными карманами.',
+            verified: true,
+            popular: 87
+        },
+        {
+            id: 'p-6',
+            brand: 'КСИЛЕН',
+            category: 'Куртки',
+            title: 'Бомбер Nylon',
+            price: 19800,
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Bomber+Nylon',
+            desc: 'Лёгкий нейлоновый бомбер с плотными трикотажными манжетами и воротником.',
+            verified: true,
+            popular: 84
+        },
+        {
+            id: 'p-7',
+            brand: 'КСИЛЕН',
+            category: 'Футболки',
+            title: 'Футболка Box Tee',
+            price: 5900,
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Box+Tee',
+            desc: 'Укороченный свободный силуэт из плотного хлопка с аккуратным воротом.',
+            verified: true,
+            popular: 82
+        },
+        {
+            id: 'p-8',
+            brand: 'СЕВЕР',
+            category: 'Брюки',
+            title: 'Карго Cargo Pants',
+            price: 13500,
+            sizes: ['S', 'M', 'L', 'XL'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Cargo+Pants',
+            desc: 'Функциональные брюки карго с накладными карманами и регулировкой по низу.',
+            verified: true,
+            popular: 80
+        },
+        {
+            id: 'p-9',
+            brand: 'КСИЛЕН',
+            category: 'Аксессуары',
+            title: 'Кепка Field Cap',
+            price: 4400,
+            sizes: ['ONE SIZE'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Field+Cap',
+            desc: 'Структурированная кепка с изогнутым козырьком и застёжкой на спинке.',
+            verified: true,
+            popular: 76
+        },
+        {
+            id: 'p-10',
+            brand: 'СЕВЕР',
+            category: 'Аксессуары',
+            title: 'Шоппер Tote Raw',
+            price: 6200,
+            sizes: ['ONE SIZE'],
+            image: 'https://placehold.co/600x600/F2F0EA/111111?text=Tote+Raw',
+            desc: 'Вместительная сумка-тоут из плотной ткани для повседневных поездок.',
+            verified: true,
+            popular: 74
+        }
+    ];
+
+    const OWNER_PASSCODE = 'admin';
+    const MAX_OWNER_ATTEMPTS = 5;
+    const OWNER_LOCKOUT_MS = 30000;
+    const STORAGE_KEYS = {
+        products: 'x1len_products_v2',
+        favoritesByUser: 'x1len_favorites_by_user_v1',
+        cartByUser: 'x1len_cart_by_user_v1',
+        ordersByUser: 'x1len_orders_by_user_v1',
+        chatsByThread: 'x1len_chats_by_thread_v1',
+        role: 'x1len_role_v2',
+        users: 'x1len_users_v2',
+        currentUser: 'x1len_current_user_v2',
+        ownerLock: 'x1len_owner_lock_v1'
+    };
+    const GUEST_THREAD_ID = 'guest_buyer';
+
+    function loadJSON(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            if (!raw) return fallback;
+            const parsed = JSON.parse(raw);
+            return parsed !== null && parsed !== undefined ? parsed : fallback;
+        } catch (err) {
+            console.warn('Ошибка чтения из localStorage для ключа:', key, err);
+            return fallback;
+        }
+    }
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    async function hashPassword(password) {
+        const raw = String(password || '');
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+            const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        let h = 2166136261;
+        for (let i = 0; i < raw.length; i++) {
+            h ^= raw.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return 'fnv1a_' + (h >>> 0).toString(16);
+    }
+
+    function getAccountKey() {
+        return currentUser && currentUser.email ? `acc:${currentUser.email.toLowerCase()}` : GUEST_THREAD_ID;
+    }
+    function buildWelcomeMessage(label = 'покупатель') {
+        return {
+            id: Date.now() + Math.floor(Math.random() * 1000),
+            sender: 'seller',
+            text: `Привет, ${label}! Это чат x1len shop 👋 Напишите, если нужен подбор размера, фото деталей или проверка Legit Check.`,
+            time: getCurrentTime()
+        };
+    }
+
+    let products = loadJSON(STORAGE_KEYS.products, DEFAULT_PRODUCTS);
+    let users = loadJSON(STORAGE_KEYS.users, []);
+    let currentUser = loadJSON(STORAGE_KEYS.currentUser, null);
+    let favoritesByUser = loadJSON(STORAGE_KEYS.favoritesByUser, {});
+    let cartByUser = loadJSON(STORAGE_KEYS.cartByUser, {});
+    let ordersByUser = loadJSON(STORAGE_KEYS.ordersByUser, {});
+    let chatsByThread = loadJSON(STORAGE_KEYS.chatsByThread, {
+        [GUEST_THREAD_ID]: [buildWelcomeMessage('гость')]
+    });
+    let ownerLock = loadJSON(STORAGE_KEYS.ownerLock, { failedAttempts: 0, lockedUntil: 0 });
+
+    let favorites = favoritesByUser[getAccountKey()] || [];
+    let cart = cartByUser[getAccountKey()] || [];
+    let orders = ordersByUser[getAccountKey()] || [];
+    let activeOwnerThreadId = null;
+
+    let authMode = 'login';
+    let role = localStorage.getItem(STORAGE_KEYS.role) || 'buyer';
+
+    let selectedCategory = 'Все';
+    let searchQuery = '';
+    let sortBy = 'default';
+    let onlyFavorites = false;
+    let currentModalProduct = null;
+    let selectedModalSize = null;
+    let unreadThreads = {};
+
+    function syncAccountCollections() {
+        const key = getAccountKey();
+        favoritesByUser[key] = favorites;
+        cartByUser[key] = cart;
+        ordersByUser[key] = orders;
+    }
+
+    function loadAccountCollections() {
+        const key = getAccountKey();
+        favorites = Array.isArray(favoritesByUser[key]) ? [...favoritesByUser[key]] : [];
+        cart = Array.isArray(cartByUser[key]) ? [...cartByUser[key]] : [];
+        orders = Array.isArray(ordersByUser[key]) ? [...ordersByUser[key]] : [];
+        if (!Array.isArray(chatsByThread[key])) {
+            chatsByThread[key] = [buildWelcomeMessage(currentUser ? currentUser.name : 'гость')];
+        }
+    }
+
+    function saveState() {
+        try {
+            syncAccountCollections();
+            localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+            localStorage.setItem(STORAGE_KEYS.favoritesByUser, JSON.stringify(favoritesByUser));
+            localStorage.setItem(STORAGE_KEYS.cartByUser, JSON.stringify(cartByUser));
+            localStorage.setItem(STORAGE_KEYS.ordersByUser, JSON.stringify(ordersByUser));
+            localStorage.setItem(STORAGE_KEYS.chatsByThread, JSON.stringify(chatsByThread));
+            localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users));
+            localStorage.setItem(STORAGE_KEYS.ownerLock, JSON.stringify(ownerLock));
+            if (currentUser) {
+                localStorage.setItem(STORAGE_KEYS.currentUser, JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem(STORAGE_KEYS.currentUser);
+            }
+            localStorage.setItem(STORAGE_KEYS.role, role);
+        } catch (err) {
+            console.warn('Ошибка сохранения в localStorage:', err);
+        }
+    }
+
+    function formatPrice(num) {
+        return Number(num || 0).toLocaleString('ru-RU') + ' ₽';
+    }
+
+    function handleImgError(img) {
+        img.onerror = null;
+        img.src = 'https://placehold.co/600x600/F2F0EA/111111?text=x1len+shop';
+    }
+
+    function showToast(text, isError = false) {
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+        toastText.textContent = text;
+        toast.classList.toggle('bg-rose-600', isError);
+        toast.classList.toggle('bg-poizon-dark', !isError);
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+            toast.classList.add('hidden');
+            toast.classList.remove('flex');
+        }, 2600);
+    }
+
+    function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        lucide.createIcons();
+    }
+
+    function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+    }
+
+    function goHome() {
+        if (role === 'owner') {
+            switchOwnerTab('products');
+            return;
+        }
+        resetFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- ПОИСК И КАТЕГОРИИ ВНУТРИ ПОИСКА ---
+    function openSearchDropdown() {
+        renderCategoryChips();
+        document.getElementById('searchDropdown').classList.remove('hidden');
+    }
+
+    function closeSearchDropdown() {
+        document.getElementById('searchDropdown').classList.add('hidden');
+    }
+
+    function renderCategoryChips() {
+        const container = document.getElementById('categoryChips');
+        container.innerHTML = CATEGORIES.map(cat => {
+            const active = selectedCategory === cat;
+            return `
+                    <button
+                        type="button"
+                        onclick="selectCategory('${cat}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                active
+                    ? 'bg-poizon-dark text-white'
+                    : 'bg-poizon-bg text-poizon-dark hover:bg-poizon-teal/60'
+            }"
+                    >${cat}</button>
+                `;
+        }).join('');
+    }
+
+    function selectCategory(cat) {
+        selectedCategory = cat;
+        updateActiveCategoryBadge();
+        renderCategoryChips();
+        renderProducts();
+        closeSearchDropdown();
+    }
+
+    function updateActiveCategoryBadge() {
+        const badge = document.getElementById('activeCategoryBadge');
+        const badgeText = document.getElementById('activeCategoryBadgeText');
+        if (selectedCategory && selectedCategory !== 'Все') {
+            badgeText.textContent = selectedCategory;
+            badge.classList.remove('hidden');
+            badge.classList.add('inline-flex');
+        } else {
+            badge.classList.add('hidden');
+            badge.classList.remove('inline-flex');
+        }
+        lucide.createIcons();
+    }
+
+    function handleSearch(val) {
+        searchQuery = val.trim().toLowerCase();
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+        renderProducts();
+    }
+
+    function clearSearch() {
+        const input = document.getElementById('searchInput');
+        input.value = '';
+        searchQuery = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+        renderProducts();
+    }
+
+    function quickSearchTerm(term) {
+        const input = document.getElementById('searchInput');
+        input.value = term;
+        searchQuery = term.toLowerCase();
+        document.getElementById('clearSearchBtn').classList.remove('hidden');
+        renderProducts();
+        closeSearchDropdown();
+    }
+
+    function handleSort(val) {
+        sortBy = val;
+        renderProducts();
+    }
+
+    function toggleFavoritesFilter() {
+        onlyFavorites = !onlyFavorites;
+        const btn = document.getElementById('favNavBtn');
+        btn.classList.toggle('bg-poizon-teal', onlyFavorites);
+        btn.classList.toggle('bg-white', !onlyFavorites);
+        document.getElementById('catalogTitle').textContent = onlyFavorites ? 'Избранное' : 'Поставка / 26';
+        renderProducts();
+    }
+
+    function resetFilters() {
+        selectedCategory = 'Все';
+        searchQuery = '';
+        sortBy = 'default';
+        onlyFavorites = false;
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) searchInput.value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+        document.getElementById('sortSelect').value = 'default';
+        document.getElementById('catalogTitle').textContent = 'Поставка / 26';
+        const favBtn = document.getElementById('favNavBtn');
+        favBtn.classList.remove('bg-poizon-teal');
+        favBtn.classList.add('bg-white');
+        updateActiveCategoryBadge();
+        renderProducts();
+    }
+
+    function getFilteredProducts() {
+        let list = [...products];
+        if (onlyFavorites) {
+            list = list.filter(p => favorites.includes(p.id));
+        }
+        if (selectedCategory !== 'Все') {
+            list = list.filter(p => p.category === selectedCategory);
+        }
+        if (searchQuery) {
+            list = list.filter(p =>
+                p.title.toLowerCase().includes(searchQuery) ||
+                p.brand.toLowerCase().includes(searchQuery) ||
+                p.category.toLowerCase().includes(searchQuery)
+            );
+        }
+        if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+        else if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+        else if (sortBy === 'popular') list.sort((a, b) => (b.popular || 0) - (a.popular || 0));
+        return list;
+    }
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const countEl = document.getElementById('productsCount');
+        const list = getFilteredProducts();
+
+        countEl.textContent = `${list.length} вещей`;
+
+        if (list.length === 0) {
+            grid.innerHTML = '';
+            emptyState.classList.remove('hidden');
+            lucide.createIcons();
+            return;
+        }
+
+        emptyState.classList.add('hidden');
+        grid.innerHTML = list.map(p => {
+            const isFav = favorites.includes(p.id);
+            const safeId = escapeHtml(p.id);
+            const safeTitle = escapeHtml(p.title);
+            const safeBrand = escapeHtml(p.brand);
+            const safeImg = escapeHtml(p.image);
+            return `
+                    <article onclick="openProductModal('${safeId}')" class="product-card group bg-white rounded-2xl border border-poizon-border overflow-hidden flex flex-col cursor-pointer hover:border-poizon-dark/40 transition-all">
+                        <div class="relative aspect-square bg-[#F2F0EA] overflow-hidden">
+                            <img src="${safeImg}" alt="${safeTitle}" class="product-img w-full h-full object-cover" onerror="handleImgError(this)">
+                            <button
+                                type="button"
+                                onclick="event.stopPropagation(); toggleFavorite('${safeId}')"
+                                class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-xs transition-transform active:scale-90"
+                                title="В избранное"
+                            >
+                                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'text-poizon-dark'}"></i>
+                            </button>
+                        </div>
+                        <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-poizon-gray mb-1">
+                                    <span class="truncate">${safeBrand}</span>
+                                    ${p.verified ? '<span class="inline-flex items-center gap-1 text-poizon-dark flex-shrink-0"><span class="w-2 h-2 bg-poizon-teal inline-block"></span>ПРОВЕРЕНО</span>' : ''}
+                                </div>
+                                <h3 class="font-bold text-sm text-poizon-dark line-clamp-1">${safeTitle}</h3>
+                            </div>
+                            <div class="mt-2.5 flex items-center justify-between">
+                                <span class="text-sm sm:text-base font-black text-poizon-dark">${formatPrice(p.price)}</span>
+                                <span class="text-[11px] text-poizon-gray font-medium">${(p.sizes || []).length} разм.</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+        }).join('');
+        lucide.createIcons();
+    }
+
+    function toggleFavorite(id) {
+        if (favorites.includes(id)) {
+            favorites = favorites.filter(item => item !== id);
+            showToast('Удалено из избранного');
+        } else {
+            favorites.push(id);
+            showToast('Добавлено в избранное');
+        }
+        saveState();
+        updateBadges();
+        renderProducts();
+    }
+
+    // --- МОДАЛКА ТОВАРА ---
+    function openProductModal(id) {
+        const p = products.find(item => item.id === id);
+        if (!p) return;
+        currentModalProduct = p;
+        selectedModalSize = (p.sizes && p.sizes[0]) || 'M';
+
+        document.getElementById('modalProductImg').src = p.image;
+        document.getElementById('modalProductImg').alt = p.title;
+        document.getElementById('modalProductBrand').textContent = `${p.brand} • ${p.category}`;
+        document.getElementById('modalProductAuth').classList.toggle('hidden', !p.verified);
+        document.getElementById('modalProductTitle').textContent = p.title;
+        document.getElementById('modalProductPrice').textContent = formatPrice(p.price);
+        document.getElementById('modalProductDesc').textContent = p.desc || 'Проверенная позиция из каталога x1len shop.';
+
+        renderModalSizes();
+        openModal('productModal');
+    }
+
+    function renderModalSizes() {
+        if (!currentModalProduct) return;
+        const sizes = currentModalProduct.sizes && currentModalProduct.sizes.length ? currentModalProduct.sizes : ['M'];
+        const container = document.getElementById('modalProductSizes');
+        container.innerHTML = sizes.map(sz => {
+            const active = sz === selectedModalSize;
+            return `
+                    <button
+                        type="button"
+                        onclick="selectModalSize('${sz}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                active
+                    ? 'bg-poizon-dark text-white border-poizon-dark'
+                    : 'bg-poizon-bg text-poizon-dark border-poizon-border hover:border-poizon-dark'
+            }"
+                    >${sz}</button>
+                `;
+        }).join('');
+    }
+
+    function selectModalSize(sz) {
+        selectedModalSize = sz;
+        renderModalSizes();
+    }
+
+    function addSelectedSizeToCart() {
+        if (!currentModalProduct) return;
+        addToCart(currentModalProduct.id, selectedModalSize);
+        closeModal('productModal');
+        openCart();
+    }
+
+    function askSellerAboutCurrentProduct() {
+        if (!currentModalProduct) return;
+        const title = currentModalProduct.title;
+        closeModal('productModal');
+        toggleChatWidget(true);
+        const input = document.getElementById('buyerChatInput');
+        input.value = `Подскажите по наличию и размеру: ${title} (${selectedModalSize})?`;
+        input.focus();
+    }
+
+    // --- КОРЗИНА ---
+    function addToCart(productId, size = 'M') {
+        const p = products.find(item => item.id === productId);
+        if (!p) return;
+        const existing = cart.find(item => item.id === productId && item.size === size);
+        if (existing) {
+            existing.qty += 1;
+        } else {
+            cart.push({
+                id: p.id,
+                title: p.title,
+                brand: p.brand,
+                price: p.price,
+                image: p.image,
+                size,
+                qty: 1
+            });
+        }
+        saveState();
+        updateBadges();
+        renderCart();
+        showToast(`Добавлено: ${p.title} (${size})`);
+    }
+
+    function updateCartQty(index, delta) {
+        if (!cart[index]) return;
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) {
+            cart.splice(index, 1);
+        }
+        saveState();
+        updateBadges();
+        renderCart();
+    }
+
+    function openCart() {
+        renderCart();
+        document.getElementById('cartBackdrop').classList.remove('hidden');
+        document.getElementById('cartDrawer').classList.remove('translate-x-full');
+        lucide.createIcons();
+    }
+
+    function closeCart() {
+        document.getElementById('cartBackdrop').classList.add('hidden');
+        document.getElementById('cartDrawer').classList.add('translate-x-full');
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cartItemsContainer');
+        const totalEl = document.getElementById('cartTotalPrice');
+        const countEl = document.getElementById('cartDrawerCount');
+        const footer = document.getElementById('cartFooter');
+
+        const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+        const totalSum = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        countEl.textContent = totalQty;
+        totalEl.textContent = formatPrice(totalSum);
+
+        if (cart.length === 0) {
+            footer.classList.add('hidden');
+            container.innerHTML = `
+                    <div class="text-center py-16 text-poizon-gray">
+                        <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto mb-3 opacity-40"></i>
+                        <p class="text-sm font-semibold">Корзина пока пуста</p>
+                        <p class="text-xs mt-1">Выберите вещь из каталога x1len shop</p>
+                    </div>
+                `;
+            lucide.createIcons();
+            return;
+        }
+
+        footer.classList.remove('hidden');
+        container.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-3.5 bg-poizon-bg/70 p-3 rounded-2xl border border-poizon-border">
+                    <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover bg-white flex-shrink-0" onerror="handleImgError(this)">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-[10px] font-bold uppercase text-poizon-gray">${item.brand} • Размер ${item.size}</div>
+                        <div class="text-sm font-bold text-poizon-dark truncate">${item.title}</div>
+                        <div class="text-xs font-extrabold text-poizon-dark mt-1">${formatPrice(item.price * item.qty)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 self-center">
+                        <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white border border-poizon-border font-bold text-xs">-</button>
+                        <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                        <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-white border border-poizon-border font-bold text-xs">+</button>
+                    </div>
+                </div>
+            `).join('');
+        lucide.createIcons();
+    }
+
+    // --- ЗАКАЗЫ ---
+    function openCheckoutModal() {
+        if (cart.length === 0) {
+            showToast('Добавьте товары в корзину', true);
+            return;
+        }
+        closeCart();
+        if (currentUser) {
+            document.getElementById('orderName').value = currentUser.name;
+        }
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        document.getElementById('checkoutTotal').textContent = formatPrice(total);
+        openModal('checkoutModal');
+    }
+
+    function submitOrder(e) {
+        e.preventDefault();
+        const name = document.getElementById('orderName').value.trim();
+        const contact = document.getElementById('orderContact').value.trim();
+        const address = document.getElementById('orderAddress').value.trim();
+        const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+        const order = {
+            id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
+            customerName: name,
+            contact,
+            address,
+            items: [...cart],
+            total,
+            status: 'Новый',
+            createdAt: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+        };
+
+        orders.unshift(order);
+        cart = [];
+        saveState();
+        updateBadges();
+        renderCart();
+        closeModal('checkoutModal');
+        e.target.reset();
+        showToast(`Заказ ${order.id} оформлен!`);
+        openOrdersModal();
+    }
+
+    function openOrdersModal() {
+        const container = document.getElementById('buyerOrdersList');
+        if (orders.length === 0) {
+            container.innerHTML = `<p class="text-sm text-poizon-gray text-center py-8">У вас пока нет оформленных заказов.</p>`;
+        } else {
+            container.innerHTML = orders.map(o => `
+                    <div class="p-4 rounded-2xl border border-poizon-border bg-poizon-bg/50 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-poizon-dark">${o.id}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-poizon-teal text-poizon-dark">${o.status}</span>
+                        </div>
+                        <div class="text-xs text-poizon-gray">${o.createdAt} • ${o.address}</div>
+                        <div class="text-xs text-poizon-dark font-medium">
+                            ${o.items.map(i => `${i.title} (${i.size}) ×${i.qty}`).join(', ')}
+                        </div>
+                        <div class="text-sm font-black text-poizon-dark pt-1">Сумма: ${formatPrice(o.total)}</div>
+                    </div>
+                `).join('');
+        }
+        openModal('ordersModal');
+    }
+
+    // --- РЕГИСТРАЦИЯ И ВХОД ПОКУПАТЕЛЯ ---
+    const BLOCKED_EMAIL_DOMAINS = new Set([
+        'example.com', 'test.com', 'localhost', 'invalid.com', 'mailinator.com',
+        'tempmail.com', '10minutemail.com', 'guerrillamail.com', 'yopmail.com'
+    ]);
+
+    function validateRealEmail(email) {
+        const normalized = String(email || '').trim().toLowerCase();
+        const emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,24}$/i;
+        if (!emailRegex.test(normalized)) {
+            return 'Введите корректный адрес электронной почты (например, name@gmail.com).';
+        }
+        const domain = normalized.split('@')[1];
+        const parts = domain.split('.');
+        const tld = parts[parts.length - 1];
+        if (BLOCKED_EMAIL_DOMAINS.has(domain) || domain.startsWith('test.') || tld.length < 2 || /^(.)\1+$/.test(tld)) {
+            return 'Укажите реальный почтовый адрес (тестовые и временные домены не поддерживаются).';
+        }
+        return null;
+    }
+
+    function normalizeAndValidatePhone(phoneRaw) {
+        const raw = String(phoneRaw || '').trim();
+        if (!raw) {
+            return { error: 'Введите номер телефона для регистрации.' };
+        }
+        if (!/^[+\d\s()-]{7,22}$/.test(raw)) {
+            return { error: 'Номер телефона содержит недопустимые символы.' };
+        }
+        let digits = raw.replace(/\D/g, '');
+        if (digits.length === 11 && digits.startsWith('8')) {
+            digits = '7' + digits.slice(1);
+        }
+        if (digits.length < 10 || digits.length > 15) {
+            return { error: 'Введите реальный номер телефона (от 10 до 15 цифр с кодом страны).' };
+        }
+        if (/^(\d)\1{6,}$/.test(digits) || digits === '1234567890' || digits === '79999999999') {
+            return { error: 'Похоже, указан ненастоящий номер телефона. Введите реальный номер.' };
+        }
+        return { normalized: '+' + digits };
+    }
+
+    function updateUserAuthUI() {
+        const btnText = document.getElementById('userAuthBtnText');
+        const dot = document.getElementById('userStatusDot');
+        if (!btnText) return;
+        if (currentUser) {
+            btnText.textContent = currentUser.name;
+            if (dot) {
+                dot.classList.remove('bg-gray-300');
+                dot.classList.add('bg-poizon-teal');
+            }
+        } else {
+            btnText.textContent = 'Войти';
+            if (dot) {
+                dot.classList.remove('bg-poizon-teal');
+                dot.classList.add('bg-gray-300');
+            }
+        }
+    }
+
+    function openUserAuthModal() {
+        document.getElementById('userAuthError').classList.add('hidden');
+        document.getElementById('googleQuickPanel').classList.add('hidden');
+        const isLogged = !!currentUser;
+        document.getElementById('userProfilePanel').classList.toggle('hidden', !isLogged);
+        document.getElementById('userAuthForms').classList.toggle('hidden', isLogged);
+        if (isLogged) {
+            document.getElementById('profileUserName').textContent = currentUser.name;
+            document.getElementById('profileUserEmail').textContent = currentUser.email;
+            const phoneEl = document.getElementById('profileUserPhone');
+            phoneEl.textContent = currentUser.phone ? `Телефон: ${currentUser.phone}` : 'Телефон не указан';
+            const providerEl = document.getElementById('profileAuthProvider');
+            providerEl.textContent = currentUser.provider === 'google' ? 'Google' : 'Email + Телефон';
+        } else {
+            switchAuthMode('login');
+        }
+        openModal('userAuthModal');
+    }
+
+    function switchAuthMode(mode) {
+        authMode = mode;
+        const isReg = mode === 'register';
+        document.getElementById('authNameWrap').classList.toggle('hidden', !isReg);
+        document.getElementById('authPhoneWrap').classList.toggle('hidden', !isReg);
+        document.getElementById('authName').required = isReg;
+        document.getElementById('authPhone').required = isReg;
+        document.getElementById('userAuthSubmitBtn').textContent = isReg ? 'Зарегистрироваться' : 'Войти';
+        document.getElementById('userAuthError').classList.add('hidden');
+        document.getElementById('tabLoginBtn').className = `flex-1 py-2 text-xs font-bold rounded-lg transition-all ${!isReg ? 'bg-white text-poizon-dark shadow-sm' : 'text-poizon-gray'}`;
+        document.getElementById('tabRegisterBtn').className = `flex-1 py-2 text-xs font-bold rounded-lg transition-all ${isReg ? 'bg-white text-poizon-dark shadow-sm' : 'text-poizon-gray'}`;
+    }
+
+    function openGoogleAuthPrompt() {
+        const panel = document.getElementById('googleQuickPanel');
+        document.getElementById('userAuthError').classList.add('hidden');
+        panel.classList.remove('hidden');
+        const emailInput = document.getElementById('googleEmailInput');
+        if (currentUser && currentUser.email && !emailInput.value) {
+            emailInput.value = currentUser.email;
+        }
+        setTimeout(() => emailInput.focus(), 60);
+    }
+
+    function closeGoogleAuthPrompt() {
+        document.getElementById('googleQuickPanel').classList.add('hidden');
+    }
+
+    async function completeGoogleAuth() {
+        const email = document.getElementById('googleEmailInput').value.trim().toLowerCase();
+        const customName = document.getElementById('googleNameInput').value.trim();
+        const errEl = document.getElementById('userAuthError');
+        errEl.classList.add('hidden');
+
+        const emailErr = validateRealEmail(email);
+        if (emailErr) {
+            errEl.textContent = emailErr;
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        const existing = users.find(u => u.email === email);
+        const fallbackName = email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+        const resolvedName = customName || (existing && existing.name) || fallbackName || 'Google Покупатель';
+
+        if (existing) {
+            existing.name = resolvedName;
+            existing.provider = 'google';
+        } else {
+            const randomSecret = window.crypto?.randomUUID ? window.crypto.randomUUID() : String(Date.now());
+            const pwdHash = await hashPassword(randomSecret);
+            users.push({
+                name: resolvedName,
+                email,
+                phone: '',
+                provider: 'google',
+                passwordHash: pwdHash
+            });
+        }
+
+        const savedUser = users.find(u => u.email === email);
+        currentUser = {
+            name: savedUser.name,
+            email: savedUser.email,
+            phone: savedUser.phone || '',
+            provider: 'google'
+        };
+
+        loadAccountCollections();
+        saveState();
+        updateUserAuthUI();
+        updateBadges();
+        renderProducts();
+        renderBuyerChat();
+        closeModal('userAuthModal');
+        document.getElementById('googleEmailInput').value = '';
+        document.getElementById('googleNameInput').value = '';
+        showToast(`Вход через Google: ${currentUser.name}`);
+    }
+
+    async function handleUserAuth(e) {
+        e.preventDefault();
+        const email = document.getElementById('authEmail').value.trim().toLowerCase();
+        const password = document.getElementById('authPassword').value;
+        const name = document.getElementById('authName').value.trim();
+        const phoneRaw = document.getElementById('authPhone').value.trim();
+        const errEl = document.getElementById('userAuthError');
+        errEl.classList.add('hidden');
+
+        const emailErr = validateRealEmail(email);
+        if (emailErr) {
+            errEl.textContent = emailErr;
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        if (password.length < 6) {
+            errEl.textContent = 'Пароль должен содержать минимум 6 символов.';
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        const pwdHash = await hashPassword(password);
+
+        if (authMode === 'register') {
+            if (!name || name.length < 2) {
+                errEl.textContent = 'Введите ваше имя (минимум 2 символа).';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            const phoneRes = normalizeAndValidatePhone(phoneRaw);
+            if (phoneRes.error) {
+                errEl.textContent = phoneRes.error;
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (users.some(u => u.email === email)) {
+                errEl.textContent = 'Аккаунт с таким email уже существует.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (users.some(u => u.phone && u.phone === phoneRes.normalized)) {
+                errEl.textContent = 'Этот номер телефона уже привязан к другому аккаунту.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            users.push({
+                name,
+                email,
+                phone: phoneRes.normalized,
+                provider: 'email_phone',
+                passwordHash: pwdHash
+            });
+            currentUser = {
+                name,
+                email,
+                phone: phoneRes.normalized,
+                provider: 'email_phone'
+            };
+            loadAccountCollections();
+            saveState();
+            updateUserAuthUI();
+            updateBadges();
+            renderProducts();
+            renderBuyerChat();
+            closeModal('userAuthModal');
+            e.target.reset();
+            showToast(`Аккаунт создан: ${name}`);
+        } else {
+            const found = users.find(u => u.email === email && (u.passwordHash === pwdHash || u.password === password));
+            if (!found) {
+                errEl.textContent = 'Неверный email или пароль.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (!found.passwordHash) {
+                found.passwordHash = pwdHash;
+                delete found.password;
+            }
+            currentUser = {
+                name: found.name,
+                email: found.email,
+                phone: found.phone || '',
+                provider: found.provider || 'email_phone'
+            };
+            loadAccountCollections();
+            saveState();
+            updateUserAuthUI();
+            updateBadges();
+            renderProducts();
+            renderBuyerChat();
+            closeModal('userAuthModal');
+            e.target.reset();
+            showToast(`Вы вошли как ${found.name}`);
+        }
+    }
+
+    function logoutUser() {
+        currentUser = null;
+        loadAccountCollections();
+        saveState();
+        updateUserAuthUI();
+        updateBadges();
+        renderProducts();
+        renderBuyerChat();
+        closeModal('userAuthModal');
+        showToast('Вы вышли из аккаунта');
+    }
+
+    // --- ЧАТЫ ПОКУПАТЕЛЯ И ПРОДАВЦА ---
+    function getCurrentTime() {
+        return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function getBuyerThreadId() {
+        return getAccountKey();
+    }
+
+    function getThreadLabel(threadId) {
+        if (threadId === GUEST_THREAD_ID) {
+            return { name: 'Гость (неавторизован)', sub: 'Гостевой диалог', initials: 'Г' };
+        }
+        const email = threadId.replace(/^acc:/, '');
+        const user = users.find(u => u.email.toLowerCase() === email);
+        const displayName = user ? user.name : email;
+        const initials = displayName.trim().slice(0, 2).toUpperCase() || 'П';
+        return { name: displayName, sub: email, initials };
+    }
+
+    function getAllChatThreadIds() {
+        const ids = new Set([GUEST_THREAD_ID, ...Object.keys(chatsByThread || {})]);
+        users.forEach(u => ids.add(`acc:${u.email.toLowerCase()}`));
+        return Array.from(ids);
+    }
+
+    function toggleChatWidget(forceOpen = null) {
+        const widget = document.getElementById('chatWidget');
+        const shouldOpen = forceOpen !== null ? forceOpen : widget.classList.contains('hidden');
+        widget.classList.toggle('hidden', !shouldOpen);
+        if (shouldOpen) {
+            const tid = getBuyerThreadId();
+            delete unreadThreads[tid];
+            document.getElementById('buyerChatDot').classList.add('hidden');
+            renderBuyerChat();
+            lucide.createIcons();
+        }
+    }
+
+    function renderBuyerChat() {
+        const container = document.getElementById('buyerChatMessages');
+        if (!container) return;
+        const tid = getBuyerThreadId();
+        if (!Array.isArray(chatsByThread[tid])) {
+            chatsByThread[tid] = [buildWelcomeMessage(currentUser ? currentUser.name : 'гость')];
+        }
+        const msgs = chatsByThread[tid];
+        container.innerHTML = msgs.map(m => {
+            const isBuyer = m.sender === 'buyer';
+            const who = isBuyer ? (currentUser ? escapeHtml(currentUser.name) : 'Вы') : 'Продавец';
+            return `
+                    <div class="flex flex-col ${isBuyer ? 'items-end' : 'items-start'}">
+                        <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm break-words ${
+                isBuyer
+                    ? 'bg-poizon-dark text-white rounded-br-sm'
+                    : 'bg-white text-poizon-dark border border-poizon-border rounded-bl-sm'
+            }">${escapeHtml(m.text)}</div>
+                        <span class="text-[10px] text-poizon-gray mt-1 px-1">${who} • ${escapeHtml(m.time)}</span>
+                    </div>
+                `;
+        }).join('');
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function sendBuyerMessage(e) {
+        e.preventDefault();
+        const input = document.getElementById('buyerChatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const tid = getBuyerThreadId();
+        if (!Array.isArray(chatsByThread[tid])) {
+            chatsByThread[tid] = [buildWelcomeMessage(currentUser ? currentUser.name : 'гость')];
+        }
+        chatsByThread[tid].push({
+            id: Date.now(),
+            sender: 'buyer',
+            text,
+            time: getCurrentTime()
+        });
+        unreadThreads[tid] = true;
+        input.value = '';
+        saveState();
+        renderBuyerChat();
+        if (role === 'owner') {
+            renderOwnerChat();
+        }
+        updateOwnerUnreadBadge();
+    }
+
+    function updateOwnerUnreadBadge() {
+        const badge = document.getElementById('ownerChatUnreadBadge');
+        if (!badge) return;
+        const hasUnread = Object.keys(unreadThreads).length > 0;
+        badge.classList.toggle('hidden', !hasUnread);
+    }
+
+    function renderOwnerChat() {
+        const threadListEl = document.getElementById('ownerChatThreadsList');
+        const msgContainer = document.getElementById('ownerChatMessages');
+        const countEl = document.getElementById('ownerThreadsCount');
+        if (!threadListEl || !msgContainer) return;
+
+        const threadIds = getAllChatThreadIds();
+        if (!activeOwnerThreadId || !threadIds.includes(activeOwnerThreadId)) {
+            activeOwnerThreadId = threadIds[0] || GUEST_THREAD_ID;
+        }
+        if (countEl) countEl.textContent = threadIds.length;
+
+        threadListEl.innerHTML = threadIds.map(tid => {
+            const info = getThreadLabel(tid);
+            const msgs = chatsByThread[tid] || [];
+            const lastMsg = msgs[msgs.length - 1];
+            const isActive = tid === activeOwnerThreadId;
+            const isUnread = !!unreadThreads[tid];
+            return `
+                    <button
+                        type="button"
+                        onclick="selectOwnerChatThread('${escapeHtml(tid)}')"
+                        class="w-full text-left px-4 py-3 flex items-center gap-3 transition-colors ${
+                isActive ? 'bg-poizon-teal/35 text-poizon-dark' : 'hover:bg-white text-poizon-dark'
+            }"
+                    >
+                        <div class="w-9 h-9 rounded-full bg-poizon-dark text-poizon-teal flex items-center justify-center font-black text-xs flex-shrink-0">
+                            ${escapeHtml(info.initials)}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-xs font-extrabold truncate">${escapeHtml(info.name)}</span>
+                                ${isUnread ? '<span class="w-2 h-2 rounded-full bg-rose-500 flex-shrink-0"></span>' : ''}
+                            </div>
+                            <div class="text-[11px] text-poizon-gray truncate">
+                                ${lastMsg ? escapeHtml(lastMsg.text) : 'Нет сообщений'}
+                            </div>
+                        </div>
+                    </button>
+                `;
+        }).join('');
+
+        const activeInfo = getThreadLabel(activeOwnerThreadId);
+        document.getElementById('activeThreadAvatar').textContent = activeInfo.initials;
+        document.getElementById('activeThreadTitle').textContent = activeInfo.name;
+        document.getElementById('activeThreadSubtitle').textContent = activeInfo.sub;
+
+        const activeMsgs = Array.isArray(chatsByThread[activeOwnerThreadId]) ? chatsByThread[activeOwnerThreadId] : [];
+        if (activeMsgs.length === 0) {
+            msgContainer.innerHTML = `<div class="text-center text-xs text-poizon-gray py-10">Сообщений в этом диалоге пока нет.</div>`;
+        } else {
+            msgContainer.innerHTML = activeMsgs.map(m => {
+                const isSeller = m.sender === 'seller';
+                return `
+                        <div class="flex flex-col ${isSeller ? 'items-end' : 'items-start'}">
+                            <div class="max-w-[78%] px-4 py-2.5 rounded-2xl text-sm break-words ${
+                    isSeller
+                        ? 'bg-poizon-teal text-poizon-dark font-medium rounded-br-sm'
+                        : 'bg-white text-poizon-dark border border-poizon-border rounded-bl-sm'
+                }">${escapeHtml(m.text)}</div>
+                            <span class="text-[10px] text-poizon-gray mt-1 px-1">${isSeller ? 'Вы (Продавец)' : escapeHtml(activeInfo.name)} • ${escapeHtml(m.time)}</span>
+                        </div>
+                    `;
+            }).join('');
+        }
+        msgContainer.scrollTop = msgContainer.scrollHeight;
+    }
+
+    function selectOwnerChatThread(tid) {
+        activeOwnerThreadId = tid;
+        delete unreadThreads[tid];
+        updateOwnerUnreadBadge();
+        renderOwnerChat();
+    }
+
+    function sendOwnerMessage(e) {
+        e.preventDefault();
+        const input = document.getElementById('ownerChatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const tid = activeOwnerThreadId || GUEST_THREAD_ID;
+        if (!Array.isArray(chatsByThread[tid])) {
+            chatsByThread[tid] = [];
+        }
+        chatsByThread[tid].push({
+            id: Date.now(),
+            sender: 'seller',
+            text,
+            time: getCurrentTime()
+        });
+        input.value = '';
+        saveState();
+        renderOwnerChat();
+        if (tid === getBuyerThreadId()) {
+            renderBuyerChat();
+            if (role === 'buyer' && document.getElementById('chatWidget').classList.contains('hidden')) {
+                document.getElementById('buyerChatDot').classList.remove('hidden');
+            }
+        }
+    }
+
+    function clearActiveChatThread() {
+        const tid = activeOwnerThreadId || GUEST_THREAD_ID;
+        const info = getThreadLabel(tid);
+        chatsByThread[tid] = [buildWelcomeMessage(info.name)];
+        delete unreadThreads[tid];
+        saveState();
+        updateOwnerUnreadBadge();
+        renderOwnerChat();
+        if (tid === getBuyerThreadId()) {
+            renderBuyerChat();
+        }
+        showToast('Диалог очищен');
+    }
+
+    // --- РОЛЬ ВЛАДЕЛЬЦА И ЗАЩИТА ВХОДА ---
+    function isOwnerLocked() {
+        return ownerLock.lockedUntil && Date.now() < ownerLock.lockedUntil;
+    }
+
+    function handleRoleButtonClick() {
+        if (role === 'owner') {
+            role = 'buyer';
+            saveState();
+            applyRoleUI();
+            showToast('Переключено в режим покупателя');
+        } else {
+            const input = document.getElementById('ownerPasswordInput');
+            const errEl = document.getElementById('ownerLoginError');
+            const submitBtn = document.getElementById('ownerLoginSubmitBtn');
+            input.value = '';
+            if (isOwnerLocked()) {
+                const sec = Math.ceil((ownerLock.lockedUntil - Date.now()) / 1000);
+                errEl.textContent = `Слишком много попыток. Повторите через ${sec} сек.`;
+                errEl.classList.remove('hidden');
+                submitBtn.disabled = true;
+            } else {
+                errEl.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+            openModal('ownerLoginModal');
+            if (!isOwnerLocked()) {
+                setTimeout(() => input.focus(), 80);
+            }
+        }
+    }
+
+    function submitOwnerLogin(e) {
+        e.preventDefault();
+        const errEl = document.getElementById('ownerLoginError');
+        const submitBtn = document.getElementById('ownerLoginSubmitBtn');
+
+        if (isOwnerLocked()) {
+            const sec = Math.ceil((ownerLock.lockedUntil - Date.now()) / 1000);
+            errEl.textContent = `Вход временно заблокирован. Подождите ${sec} сек.`;
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        const pass = document.getElementById('ownerPasswordInput').value;
+        if (pass === OWNER_PASSCODE) {
+            ownerLock = { failedAttempts: 0, lockedUntil: 0 };
+            role = 'owner';
+            submitBtn.disabled = false;
+            saveState();
+            closeModal('ownerLoginModal');
+            applyRoleUI();
+            showToast('Добро пожаловать в панель владельца');
+        } else {
+            ownerLock.failedAttempts = (ownerLock.failedAttempts || 0) + 1;
+            if (ownerLock.failedAttempts >= MAX_OWNER_ATTEMPTS) {
+                ownerLock.lockedUntil = Date.now() + OWNER_LOCKOUT_MS;
+                ownerLock.failedAttempts = 0;
+                submitBtn.disabled = true;
+                errEl.textContent = 'Превышен лимит попыток. Блокировка на 30 секунд.';
+            } else {
+                const left = MAX_OWNER_ATTEMPTS - ownerLock.failedAttempts;
+                errEl.textContent = `Неверный пароль (осталось попыток: ${left}). Подсказка: admin`;
+            }
+            errEl.classList.remove('hidden');
+            saveState();
+        }
+    }
+
+    function applyRoleUI() {
+        const isOwner = role === 'owner';
+        document.getElementById('searchContainer').classList.toggle('hidden', isOwner);
+        document.getElementById('buyerActions').classList.toggle('hidden', isOwner);
+        document.getElementById('adminBannerHeader').classList.toggle('hidden', !isOwner);
+        document.getElementById('adminBannerHeader').classList.toggle('flex', isOwner);
+        document.getElementById('buyerView').classList.toggle('hidden', isOwner);
+        document.getElementById('ownerView').classList.toggle('hidden', !isOwner);
+        document.getElementById('chatFab').classList.toggle('hidden', isOwner);
+        if (isOwner) {
+            document.getElementById('chatWidget').classList.add('hidden');
+            closeSearchDropdown();
+        }
+
+        const roleText = document.getElementById('roleSwitchText');
+        const roleIcon = document.getElementById('roleSwitchIcon');
+        if (isOwner) {
+            roleText.textContent = 'Выйти в магазин';
+            roleIcon.setAttribute('data-lucide', 'log-out');
+            switchOwnerTab('products');
+        } else {
+            roleText.textContent = 'Владелец';
+            roleIcon.setAttribute('data-lucide', 'lock');
+            renderCategoryChips();
+            updateActiveCategoryBadge();
+            renderProducts();
+            updateBadges();
+            updateUserAuthUI();
+        }
+        lucide.createIcons();
+    }
+
+    function switchOwnerTab(tabName) {
+        document.querySelectorAll('.owner-tab-btn').forEach(btn => {
+            const active = btn.dataset.ownerTab === tabName;
+            btn.classList.toggle('bg-poizon-dark', active);
+            btn.classList.toggle('text-white', active);
+            btn.classList.toggle('bg-white', !active);
+            btn.classList.toggle('text-poizon-gray', !active);
+        });
+        document.querySelectorAll('.owner-tab-panel').forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== `ownerTab-${tabName}`);
+        });
+
+        if (tabName === 'products') renderOwnerProductsTable();
+        if (tabName === 'orders') renderOwnerOrders();
+        if (tabName === 'chat') renderOwnerChat();
+        if (tabName === 'analytics') renderAnalytics();
+        lucide.createIcons();
+    }
+
+    function openProductFormModal(productId = null) {
+        const form = document.querySelector('#productFormModal form');
+        form.reset();
+        if (productId) {
+            const p = products.find(item => item.id === productId);
+            if (!p) return;
+            document.getElementById('productFormTitle').textContent = 'Редактировать товар';
+            document.getElementById('editProductId').value = p.id;
+            document.getElementById('prodBrand').value = p.brand;
+            document.getElementById('prodCategory').value = p.category;
+            document.getElementById('prodTitle').value = p.title;
+            document.getElementById('prodPrice').value = p.price;
+            document.getElementById('prodSizes').value = (p.sizes || []).join(', ');
+            document.getElementById('prodImage').value = p.image || '';
+            document.getElementById('prodDesc').value = p.desc || '';
+            document.getElementById('prodVerified').checked = !!p.verified;
+        } else {
+            document.getElementById('productFormTitle').textContent = 'Новый товар';
+            document.getElementById('editProductId').value = '';
+            document.getElementById('prodVerified').checked = true;
+        }
+        openModal('productFormModal');
+    }
+
+    function saveProductForm(e) {
+        e.preventDefault();
+        const editId = document.getElementById('editProductId').value;
+        const brand = document.getElementById('prodBrand').value.trim();
+        const category = document.getElementById('prodCategory').value;
+        const title = document.getElementById('prodTitle').value.trim();
+        const price = Number(document.getElementById('prodPrice').value);
+        const sizes = document.getElementById('prodSizes').value
+            .split(',')
+            .map(s => s.trim())
+            .filter(Boolean);
+        const imageInput = document.getElementById('prodImage').value.trim();
+        const image = imageInput || `https://placehold.co/600x600/F2F0EA/111111?text=${encodeURIComponent(title)}`;
+        const desc = document.getElementById('prodDesc').value.trim();
+        const verified = document.getElementById('prodVerified').checked;
+
+        if (editId) {
+            const idx = products.findIndex(p => p.id === editId);
+            if (idx !== -1) {
+                products[idx] = { ...products[idx], brand, category, title, price, sizes: sizes.length ? sizes : ['M'], image, desc, verified };
+                showToast('Товар обновлён');
+            }
+        } else {
+            products.unshift({
+                id: 'p-' + Date.now(),
+                brand,
+                category,
+                title,
+                price,
+                sizes: sizes.length ? sizes : ['M'],
+                image,
+                desc,
+                verified,
+                popular: 80
+            });
+            showToast('Товар добавлен в каталог');
+        }
+
+        saveState();
+        closeModal('productFormModal');
+        renderOwnerProductsTable();
+        updateBadges();
+    }
+
+    function deleteProduct(id) {
+        products = products.filter(p => p.id !== id);
+        favorites = favorites.filter(favId => favId !== id);
+        saveState();
+        renderOwnerProductsTable();
+        updateBadges();
+        showToast('Товар удалён');
+    }
+
+    function renderOwnerProductsTable() {
+        const tbody = document.getElementById('ownerProductsTableBody');
+        document.getElementById('ownerProductsCount').textContent = products.length;
+        tbody.innerHTML = products.map(p => `
+                <tr class="hover:bg-poizon-bg/50">
+                    <td class="py-3 px-4">
+                        <div class="flex items-center gap-3">
+                            <img src="${p.image}" alt="${p.title}" class="w-11 h-11 rounded-xl object-cover bg-poizon-bg flex-shrink-0" onerror="handleImgError(this)">
+                            <div>
+                                <div class="font-bold text-poizon-dark">${p.title}</div>
+                                <div class="text-xs text-poizon-gray">${p.brand}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 text-xs font-semibold text-poizon-gray">${p.category}</td>
+                    <td class="py-3 px-4 font-extrabold text-poizon-dark whitespace-nowrap">${formatPrice(p.price)}</td>
+                    <td class="py-3 px-4 text-xs text-poizon-gray">${(p.sizes || []).join(', ')}</td>
+                    <td class="py-3 px-4">
+                        ${p.verified
+            ? '<span class="bg-poizon-teal text-poizon-dark text-[10px] font-extrabold px-2 py-0.5 rounded-md">ПРОВЕРЕНО</span>'
+            : '<span class="bg-poizon-bg text-poizon-gray text-[10px] font-bold px-2 py-0.5 rounded-md">Обычный</span>'}
+                    </td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <button type="button" onclick="openProductFormModal('${p.id}')" class="p-2 rounded-lg hover:bg-poizon-bg text-poizon-dark" title="Редактировать">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="deleteProduct('${p.id}')" class="p-2 rounded-lg hover:bg-rose-50 text-rose-600" title="Удалить">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        lucide.createIcons();
+    }
+
+    function renderOwnerOrders() {
+        const container = document.getElementById('ownerOrdersList');
+        document.getElementById('ownerOrdersCount').textContent = orders.length;
+        if (orders.length === 0) {
+            container.innerHTML = `<div class="bg-white p-8 rounded-3xl border border-poizon-border text-center text-sm text-poizon-gray">Заказов пока нет.</div>`;
+            return;
+        }
+        const statuses = ['Новый', 'Проверка Legit Check', 'Отправлен', 'Доставлен'];
+        container.innerHTML = orders.map((o, idx) => `
+                <div class="bg-white p-5 rounded-3xl border border-poizon-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-extrabold text-sm text-poizon-dark">${o.id}</span>
+                            <span class="text-xs text-poizon-gray">• ${o.createdAt}</span>
+                        </div>
+                        <div class="text-xs font-semibold text-poizon-dark">${o.customerName} (${o.contact}) — ${o.address}</div>
+                        <div class="text-xs text-poizon-gray">${o.items.map(i => `${i.title} [${i.size}] ×${i.qty}`).join(', ')}</div>
+                        <div class="text-sm font-black text-poizon-dark">Итого: ${formatPrice(o.total)}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select onchange="updateOrderStatus(${idx}, this.value)" class="bg-poizon-bg border border-poizon-border rounded-xl px-3 py-2 text-xs font-bold text-poizon-dark">
+                            ${statuses.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+            `).join('');
+    }
+
+    function updateOrderStatus(index, status) {
+        if (!orders[index]) return;
+        orders[index].status = status;
+        saveState();
+        showToast(`Статус заказа ${orders[index].id}: ${status}`);
+    }
+
+    function renderAnalytics() {
+        const revenue = orders.reduce((s, o) => s + (o.total || 0), 0);
+        const totalMsgs = Object.values(chatsByThread || {}).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0);
+        document.getElementById('statRevenue').textContent = formatPrice(revenue);
+        document.getElementById('statOrdersCount').textContent = orders.length;
+        document.getElementById('statProductsCount').textContent = products.length;
+        document.getElementById('statMessagesCount').textContent = totalMsgs;
+    }
+
+    function resetDemoData() {
+        products = [...DEFAULT_PRODUCTS];
+        favoritesByUser = {};
+        cartByUser = {};
+        ordersByUser = {};
+        favorites = [];
+        cart = [];
+        orders = [];
+        chatsByThread = {
+            [GUEST_THREAD_ID]: [buildWelcomeMessage('гость')]
+        };
+        users.forEach(u => {
+            chatsByThread[`acc:${u.email.toLowerCase()}`] = [buildWelcomeMessage(u.name)];
+        });
+        unreadThreads = {};
+        saveState();
+        updateBadges();
+        renderBuyerChat();
+        renderOwnerProductsTable();
+        renderOwnerOrders();
+        renderOwnerChat();
+        renderAnalytics();
+        showToast('Демо-данные восстановлены');
+    }
+
+    function updateBadges() {
+        const cartCount = cart.reduce((s, i) => s + i.qty, 0);
+        const cartBadge = document.getElementById('cartBadge');
+        if (cartBadge) cartBadge.textContent = cartCount;
+
+        const favBadge = document.getElementById('favBadge');
+        if (favBadge) {
+            favBadge.textContent = favorites.length;
+            favBadge.classList.toggle('hidden', favorites.length === 0);
+        }
+
+        const ordersBadge = document.getElementById('ordersBadge');
+        if (ordersBadge) {
+            ordersBadge.textContent = orders.length;
+            ordersBadge.classList.toggle('hidden', orders.length === 0);
+        }
+
+        const ownerProdCount = document.getElementById('ownerProductsCount');
+        if (ownerProdCount) ownerProdCount.textContent = products.length;
+
+        const ownerOrdCount = document.getElementById('ownerOrdersCount');
+        if (ownerOrdCount) ownerOrdCount.textContent = orders.length;
+    }
+
+    document.addEventListener('click', (e) => {
+        const searchContainer = document.getElementById('searchContainer');
+        if (searchContainer && !searchContainer.contains(e.target)) {
+            closeSearchDropdown();
+        }
+    });
+
+    ['productModal', 'ownerLoginModal', 'userAuthModal', 'productFormModal', 'ordersModal', 'checkoutModal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('click', (e) => {
+                if (e.target.id === id) closeModal(id);
+            });
+        }
+    });
+
+    applyRoleUI();
+    renderBuyerChat();
+    updateOwnerUnreadBadge();
+</script>
+</body>
+</html>
